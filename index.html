@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Apresentações | TSA</title>
+<link rel="icon" type="image/png" href="assets/hub/favicon.png">
+<style>
+  :root{
+    --bg:#F3F2EF; --card:#fff; --ink:#141414; --ink2:#5C5C5C; --ink3:#9A9A9A; --line:#E2E0DB;
+    --font:"Montserrat","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;min-height:100vh}
+
+  header{padding:44px 6vw 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  header img{height:40px;width:auto;display:block}
+  header small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+
+  .intro{padding:56px 6vw 28px;max-width:1280px}
+  .intro p{margin:0 0 10px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+  .intro h1{margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em}
+
+  main{flex:1;padding:12px 6vw 56px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;max-width:1280px}
+
+  .card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.28);border-color:transparent}
+  .card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+  .art{height:170px;display:grid;place-items:center;background:var(--soft);position:relative;overflow:hidden}
+  .art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+  .art img{max-width:72%;max-height:110px;object-fit:contain;display:block}
+  .art.foto img{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}
+  .art.foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35));z-index:1}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .body h2{margin:0;font-size:19px;line-height:1.25;font-weight:700}
+  .body p{margin:0;font-size:14px;line-height:1.5;color:var(--ink2)}
+  .go{margin-top:auto;padding-top:12px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .go svg{width:14px;height:14px;transition:transform .2s}
+  .card:hover .go svg{transform:translateX(4px)}
+
+  footer{padding:22px 6vw 30px;display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:12px}
+  footer img{height:16px;opacity:.45}
+
+  /* Senha */
+  #senha{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+    background:rgba(20,20,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    opacity:0;pointer-events:none;transition:opacity .2s}
+  #senha.on{opacity:1;pointer-events:auto}
+  .box{width:100%;max-width:360px;background:#fff;border-radius:18px;padding:30px 28px 26px;text-align:center;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.45);transform:translateY(10px) scale(.98);transition:transform .2s}
+  #senha.on .box{transform:none}
+  .box img{height:34px;margin:0 auto 18px;display:block}
+  .box h3{margin:0 0 4px;font-size:17px;font-weight:700}
+  .box .para{margin:0 0 20px;font-size:13px;color:var(--ink2)}
+  .box input{width:100%;font:600 22px var(--font);letter-spacing:.3em;text-align:center;padding:14px 12px;
+    border:1.5px solid var(--line);border-radius:12px;outline:none;background:#FAFAF8;color:var(--ink)}
+  .box input:focus{border-color:var(--ink)}
+  .box.erro input{border-color:#C8372D;background:#FDF3F2}
+  .box.erro{animation:treme .38s}
+  @keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .msg{min-height:18px;margin:8px 0 0;font-size:12px;color:#C8372D}
+  .acoes{display:flex;gap:10px;margin-top:14px}
+  .acoes button{flex:1;font:600 14px var(--font);padding:12px;border-radius:11px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .acoes button[type=submit]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  @media (max-width:560px){
+    header{padding-top:28px} header img{height:32px} header small{display:none}
+    .intro{padding-top:36px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="assets/hub/tsa-logo-preta.png" alt="TSA, Tavares Sistemas e Automação">
+  <small>Área de apresentações</small>
+</header>
+
+<section class="intro">
+  <p>Propostas comerciais</p>
+  <h1>Escolha a apresentação.</h1>
+</section>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <img src="assets/hub/tsa-monograma-preto.png" alt="">
+  <span>Tavares Sistemas e Automação</span>
+</footer>
+
+<div id="senha" role="dialog" aria-modal="true" aria-labelledby="senha-t" aria-hidden="true">
+  <form class="box" id="senha-box" autocomplete="off">
+    <img src="assets/hub/tsa-monograma-preto.png" alt="">
+    <h3 id="senha-t">Digite a senha</h3>
+    <p class="para" id="senha-para"></p>
+    <input id="senha-in" type="password" inputmode="numeric" autocomplete="off" aria-label="Senha">
+    <p class="msg" id="senha-msg" aria-live="assertive"></p>
+    <div class="acoes">
+      <button type="button" id="senha-x">Cancelar</button>
+      <button type="submit">Entrar</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Para incluir uma apresentação nova, acrescente um item aqui e o <script src="../../assets/hub/guard.js"> no <head> dela.
+  var APRESENTACOES = [
+    {
+      pasta: 'Horse/apresentacao/', tag: 'Fazenda Prosperidade', titulo: 'Gestão da Fazenda',
+      texto: 'Animais, rotina, saúde, equipe e custos em uma plataforma, com acompanhamento pelo WhatsApp.',
+      img: 'Horse/apresentacao/assets/img/cliente/prosperidade.png', cor: '#65452F', fundo: '#F6F0E7'
+    },
+    {
+      pasta: 'TSA_Diesel/apresentacao/', tag: 'TSA Diesel', titulo: 'Oficinas diesel pesadas',
+      texto: 'Clientes e frotas, ordens de serviço, estoque e financeiro em uma gestão integrada.',
+      img: 'TSA_Diesel/apresentacao/assets/img/tsa-logo-azul.png', cor: '#0D3D78', fundo: '#E8F0FA'
+    },
+    {
+      pasta: 'JR/apresentacao/', tag: 'JR Ramos', titulo: 'Requisições, compras e estoque',
+      texto: 'Proposta de sistema personalizado para integrar requisições, compras e estoque.',
+      img: 'JR/apresentacao/assets/img/logo-jr-ramos.png', cor: '#1A6E8E', fundo: '#EAF6F1'
+    },
+    {
+      pasta: 'Construtora/apresentacao/', tag: 'Construtoras', titulo: 'Gestão financeira e operacional',
+      texto: 'Plataforma para construtoras que administram várias obras ao mesmo tempo.',
+      img: 'Construtora/apresentacao/assets/img/maquete.jpg', foto: true, cor: '#252525', fundo: '#E9E8E4'
+    }
+  ];
+
+  var HASH = '85396d3e9aaa12e3e4a89f8e747736e7a3347751597197493ec987e286edbf9d';
+  var CHAVE = 'tsa-acesso';
+  var local = location.protocol === 'file:';
+  var destino = null;
+
+  var grid = document.getElementById('grid');
+  APRESENTACOES.forEach(function (a) {
+    var b = document.createElement('button');
+    b.className = 'card';
+    b.type = 'button';
+    b.style.setProperty('--c', a.cor);
+    b.style.setProperty('--soft', a.fundo);
+    b.innerHTML =
+      '<div class="art' + (a.foto ? ' foto' : '') + '"><img src="' + a.img + '" alt=""></div>' +
+      '<div class="body"><span class="tag"></span><h2></h2><p></p>' +
+      '<span class="go">Abrir apresentação <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>';
+    b.querySelector('.tag').textContent = a.tag;
+    b.querySelector('h2').textContent = a.titulo;
+    b.querySelector('p').textContent = a.texto;
+    b.addEventListener('click', function () { pedir(a); });
+    grid.appendChild(b);
+  });
+
+  var modal = document.getElementById('senha'), box = document.getElementById('senha-box'),
+      input = document.getElementById('senha-in'), msg = document.getElementById('senha-msg');
+
+  function pedir(a) {
+    destino = a.pasta + (local ? 'index.html' : '');
+    document.getElementById('senha-para').textContent = a.tag + ' · ' + a.titulo;
+    input.value = ''; msg.textContent = ''; box.classList.remove('erro');
+    modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false');
+    setTimeout(function () { input.focus(); }, 60);
+  }
+  function fechar() {
+    modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); destino = null;
+  }
+
+  function sha256(txt) {
+    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('sem crypto'));
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    });
+  }
+
+  box.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var alvo = destino;
+    sha256(input.value.trim()).then(function (h) {
+      if (h === HASH) {
+        try { sessionStorage.setItem(CHAVE, h); } catch (err) {}
+        location.href = alvo;
+      } else {
+        box.classList.remove('erro'); void box.offsetWidth; box.classList.add('erro');
+        msg.textContent = 'Senha incorreta.';
+        input.select();
+      }
+    }).catch(function () {
+      msg.textContent = 'Este navegador não conseguiu conferir a senha.';
+    });
+  });
+  document.getElementById('senha-x').addEventListener('click', fechar);
+  modal.addEventListener('click', function (e) { if (e.target === modal) fechar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('on')) fechar(); });
+</script>
+</body>
+</html>

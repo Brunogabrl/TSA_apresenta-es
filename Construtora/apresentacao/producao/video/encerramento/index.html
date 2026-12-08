@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+html,body,#root{background:#131314}
+#veil{position:absolute;inset:0;background:#131314;opacity:0}
+#c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+#logo{width:680px;height:auto;opacity:0}
+#rule{display:flex;align-items:center;width:520px;margin:44px 0 34px;transform-origin:50% 50%}
+#rule i{width:1px;height:18px;background:#fff}#rule b{flex:1;height:1px;background:#fff;position:relative}
+#rule b::after{content:'';position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;background:#C62828;transform:rotate(45deg)}
+#tag{font-size:48px;font-weight:600;font-stretch:108%;letter-spacing:-.016em;line-height:1.2;max-width:1280px}
+#tag span{display:inline-block;opacity:0}
+#sig{font:500 28px 'Plex',monospace;color:#BDBFC4;margin-top:26px;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="14" width="1920" height="1080"></canvas>
+  <div id="c1" class="cap d clip" data-start="0" data-duration="14"><i></i>Cada obra sob controle.</div>
+  <div id="c2" class="cap d clip" data-start="0" data-duration="14"><i></i>A empresa inteira à vista.</div>
+  <div id="veil" class="clip" data-start="0" data-duration="14"></div>
+  <div id="c" class="clip" data-start="0" data-duration="14">
+    <img id="logo" src="assets/tsa-logo-branca.png" alt="TSA"/>
+    <div id="rule"><i></i><b></b><i></i></div>
+    <p id="tag"><span>Tecnologia,</span> <span>automação</span> <span>e</span> <span>inovação</span> <span>para</span> <span>transformar</span> <span>ideias</span> <span>em</span> <span>soluções.</span></p>
+    <div id="sig">TSA — Tavares Sistemas e Automação.</div>
+  </div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const cap = (id, a, b) => {
+    tl.fromTo('#' + id, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, a);
+    tl.fromTo('#' + id + ' i', { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.out' }, a);
+    tl.to('#' + id, { opacity: 0, filter: 'blur(6px)', duration: .2, ease: 'power2.in' }, b);
+  };
+  cap('c1', .8, 3.5); cap('c2', 4, 6.8);
+  tl.to('#veil', { opacity: 1, duration: 1, ease: 'power2.inOut' }, 7.9);
+  tl.fromTo('#logo', { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, 8.9);
+  tl.fromTo('#rule', { scaleX: 0 }, { scaleX: 1, duration: .9, ease: 'expo.out' }, 9.4);
+  tl.fromTo('#tag span', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16, stagger: .09, ease: 'power3.out' }, 9.7);
+  tl.fromTo('#sig', { opacity: 0 }, { opacity: 1, duration: .6 }, 10.9);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { THREE, palco, Grua, Tracos, trilha, clamp01, mulberry } from './assets/mundo.js';
+import { cidade } from './assets/cidade.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+window.__hf.buildReady.m = (async () => {
+  const P = palco(document.getElementById('gl'), { night: true });
+  const { scene, camera, pal } = P;
+  const { obras } = cidade(P, { lit: .62 });
+  obras.forEach(o => o.update(99));
+  const g = new Grua(scene, pal, { x: -21, z: -14, h: 46, a0: 1, speed: .12, from: -9, night: true });
+
+  // As janelas acendem aos poucos, de baixo para cima
+  const base = obras.map(o => { const n = o.wins.count, c = new Float32Array(n * 3); o.wins.instanceColor.array.forEach((v, i) => { c[i] = v; }); return c; });
+  const off = new THREE.Color(.02, .02, .024), col = new THREE.Color();
+  const lighten = t => obras.forEach((o, k) => {
+    const n = o.wins.count, per = n / o.floors, r = mulberry(k * 31 + 9), arr = o.wins.instanceColor.array;
+    for (let i = 0; i < n; i++) {
+      const f = Math.floor(i / per), th = .3 + f * .28 + r() * 2.2 + k * .25, on = clamp01((t - th) / .25);
+      col.setRGB(base[k][i * 3], base[k][i * 3 + 1], base[k][i * 3 + 2]).lerp(off, 1 - on);
+      arr[i * 3] = col.r; arr[i * 3 + 1] = col.g; arr[i * 3 + 2] = col.b;
+    }
+    o.wins.instanceColor.needsUpdate = true;
+  });
+
+  const tr = new Tracos(scene), H = [38, 36];
+  [[[0, 12], [0, 34.5], H], [[15, 84], [36.5, 84], [36.5, 36], H], [[92, 11], [92, 37.5], H], [[79, 88], [39.5, 88], [39.5, 36], H]].forEach((pts, k) => {
+    let t = 4.6 + k * .12;
+    for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]), d = L / 90; tr.add(a, b, pal.red, { w: .55, t0: t, d: d * 1.6, y: .08 }); t += d; }
+  });
+  const moveCam = trilha([
+    [0, [150, 46, 150], [40, 16, 40], 34],
+    [4, [176, 96, 44], [44, 12, 40], 34],
+    [8.5, [120, 240, -50], [40, 0, 40], 34],
+    [14, [120, 240, -50], [40, 0, 40], 34]
+  ]);
+  render = t => { lighten(t); g.update(t); tr.update(t); moveCam(camera, t); camera.updateMatrixWorld(); P.draw(); };
+  render(window.__hfSeekT || 0);
+})();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body></html>

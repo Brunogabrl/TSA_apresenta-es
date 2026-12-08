@@ -1,0 +1,79 @@
+/* Fundamentos: tokens, tipografia, palco 16:9 */
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'FA';src:url(../fonts/fa-solid-900.woff2) format('woff2');font-weight:900;font-display:block}
+
+:root{
+  --ink:#171717; --ink2:#404040; --ink3:#6B7280; --ink4:#9CA3AF;
+  --line:#E2E4E8; --line2:#EEEFF1; --soft:#F4F5F6; --mid:#D1D5DB; --graphite:#171717; --graphite2:#262626; --paper:#fff;
+  --jr-green:#00D862; --jr-green2:#00A651; --jr-mid:#0066CC; --jr-blue:#1E3A8A; --jr-deep:#0F2A5A; --jr-light:#E8F8F0;
+  --grad:linear-gradient(135deg,#00D862 0%,#00A651 25%,#0066CC 75%,#1E3A8A 100%);
+  --grad-h:linear-gradient(90deg,#00D862 0%,#00A651 25%,#0066CC 75%,#1E3A8A 100%);
+  --sh-1:0 1px 2px rgba(16,24,40,.05);
+  --sh-2:0 10px 30px -12px rgba(16,24,40,.14);
+  --sh-3:0 34px 80px -34px rgba(23,23,23,.34);
+  --ok:#0B7A47; --ok-bg:#E7F6EE; --warn:#946200; --warn-bg:#FDF3DC; --bad:#B42318; --bad-bg:#FDECEA; --info:#0B5CAD; --info-bg:#E6F0FB;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#fff;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01';overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.fa{font-family:'FA';font-weight:900;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--jr-mid);outline-offset:2px;border-radius:6px}
+
+#viewport{position:fixed;inset:0;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:#fff;overflow:hidden;transform-origin:50% 50%}
+#scenes,.scene{position:absolute;inset:0}
+.scene{background:#fff;overflow:hidden}
+
+/* Marca persistente */
+#brand{position:absolute;left:72px;top:44px;display:flex;align-items:center;gap:22px;z-index:20;transition:opacity .4s}
+#brand img{height:38px;width:auto}
+#brand-chapter{font-size:17px;font-weight:600;color:var(--ink3);padding-left:22px;border-left:1px solid var(--line);line-height:30px;letter-spacing:.01em}
+body.brand-off #brand{opacity:0}
+
+/* Filme */
+#film{position:absolute;inset:0;background:#fff;z-index:60}
+#film video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Cartela de capítulo */
+#chapter{position:absolute;inset:0;z-index:65;background:var(--graphite);color:#fff;display:flex;flex-direction:column;justify-content:center;padding-left:190px;visibility:hidden}
+#chapter .ch-num{font-size:24px;font-weight:600;color:var(--mid);letter-spacing:.02em}
+#chapter .ch-rule{width:120px;height:5px;border-radius:3px;background:var(--grad-h);margin:26px 0 30px;transform-origin:0 50%}
+#chapter .ch-title{font-size:92px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
+
+/* Blocos de texto */
+.kicker{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600;color:var(--ink3);letter-spacing:.01em}
+.kicker::before{content:'';width:40px;height:4px;border-radius:2px;background:var(--grad-h)}
+h2.t{font-size:54px;line-height:1.08;letter-spacing:-.034em;font-weight:700;margin-top:22px;text-wrap:balance}
+h2.t.big{font-size:68px}
+h2.t em{font-style:normal;background:var(--grad-h);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{font-size:23px;line-height:1.42;color:var(--ink2);margin-top:20px}
+.note{font-size:16px;color:var(--ink3);line-height:1.4}
+
+/* Trilho lateral + tela */
+.lay-rail{position:absolute;inset:0;display:grid;grid-template-columns:486px 1fr;gap:48px;padding:128px 64px 76px 72px}
+.rail{display:flex;flex-direction:column;min-width:0}
+.fitbox{position:relative;min-width:0;min-height:0}
+.fit{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.beats{list-style:none;margin-top:34px;display:flex;flex-direction:column;gap:6px}
+.beats li{position:relative;padding:11px 0 11px 26px;font-size:21px;line-height:1.3;color:var(--ink4);font-weight:500;transition:color .35s}
+.beats li::before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:2px;background:var(--line);transition:background .35s}
+.beats li.on{color:var(--ink);font-weight:600}
+.beats li.on::before{background:var(--grad)}
+.msg{margin-top:auto;font-size:24px;line-height:1.28;font-weight:600;letter-spacing:-.016em;padding:22px 24px;border-radius:14px;background:var(--graphite);color:#fff;box-shadow:var(--sh-2)}
+
+/* Responsivo: retrato usa palco vertical */
+#stage.portrait{width:1080px;height:1920px}
+#stage.portrait #brand{left:56px;top:48px}
+#stage.portrait .lay-rail{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:28px;padding:140px 52px 170px}
+#stage.portrait .beats{flex-direction:row;flex-wrap:wrap;gap:4px 22px;margin-top:22px}
+#stage.portrait .beats li{font-size:24px;padding:6px 0 6px 18px}
+#stage.portrait .msg{margin-top:26px;font-size:32px}
+#stage.portrait h2.t,#stage.portrait h2.t.big{font-size:64px}
+#stage.portrait p.sub{font-size:30px}
+#stage.portrait #chapter{padding-left:70px}
+#stage.portrait #chapter .ch-title{font-size:96px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+body.paused *{animation-play-state:paused!important}

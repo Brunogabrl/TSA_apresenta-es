@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script><link rel="stylesheet" href="assets/filme.css"/></head>
+<body>
+<!-- Quadro único para o fundo da cena 01: a maquete à direita, livre para o texto à esquerda -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="1" width="1920" height="1080"></canvas>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines['main'] = gsap.timeline({ paused: true });</script>
+<script type="module">
+import { palco, Edificio, Grua } from './assets/mundo.js';
+import { cidade } from './assets/cidade.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let draw = null;
+window.__hf.buildReady.m = (async () => {
+  const P = palco(document.getElementById('gl'));
+  const { obras } = cidade(P);
+  obras.forEach(o => o.update(99));
+  const g = new Grua(P.scene, P.pal, { x: -21, z: -14, h: 42, a0: 3.5, speed: 0, from: -9 }); g.update(1);
+  P.camera.position.set(-140, 74, 118); P.camera.lookAt(-52, 21, 10); P.camera.fov = 30; P.camera.updateProjectionMatrix(); P.camera.updateMatrixWorld();
+  draw = P.draw; draw();
+})();
+window.addEventListener('hf-seek', () => { if (draw) draw(); });
+</script>
+</body></html>

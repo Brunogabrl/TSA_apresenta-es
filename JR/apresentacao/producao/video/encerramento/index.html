@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/iso.js"></script>
+<style>
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Inter',sans-serif;color:#141A24}
+#stage{position:absolute;inset:0}
+#fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.25) 60%,rgba(255,255,255,.7))}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <div id="stage" class="clip" data-start="0" data-duration="12"></div>
+  <div id="fade" class="clip" data-start="0" data-duration="12"></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+(function(){
+ const {P,NODES,PAL}=Iso,w=Iso.world();
+ const a=[[-110,15.8,110,15.8,0,Iso.truck(PAL.green,PAL.blue),0],[-110,12.2,110,12.2,6,Iso.van(PAL.mid),0],[41.7,-110,41.7,110,3,Iso.truck(PAL.mid,PAL.green),1],[-32.3,-110,-32.3,110,9,Iso.van(PAL.green),1],[-110,-44.2,110,-44.2,4,Iso.truck(PAL.green,'#8A94A3'),0]];
+ const link=(p0,q0)=>{const p=P(...p0),q=P(...q0),mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-200;return `M${p[0]} ${p[1]}Q${mx} ${my} ${q[0]} ${q[1]}`};
+ const pairs=[['uA','almox'],['uB','almox'],['uC','almox'],['uD','almox'],['almox','compras'],['uA','compras'],['uC','compras']];
+ let net='',pk='',ac='',nd='';
+ pairs.forEach((p,i)=>{net+=`<path id="l${i}" d="${link(NODES[p[0]],NODES[p[1]])}" fill="none" stroke="url(#grad)" stroke-width="2.6" opacity=".75" vector-effect="non-scaling-stroke"/>`;pk+=`<circle id="k${i}" r="15" fill="#fff" stroke="#00A651" stroke-width="7"/>`});
+ Object.keys(NODES).forEach(k=>{const p=P(...NODES[k]);nd+=`<g transform="translate(${p[0]} ${p[1]})"><circle r="52" fill="#00D862" opacity=".13"/><circle r="22" fill="#fff" stroke="#0066CC" stroke-width="8"/><circle r="8" fill="#00A651"/></g>`});
+ a.forEach((v,i)=>ac+=`<g id="v${i}"><g transform="${v[6]?'scale(-1,1)':''}">${v[5]}</g></g>`);
+ document.getElementById('stage').innerHTML=`<svg width="1920" height="1080" viewBox="0 0 1920 1080">${w.defs}<defs><linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="-2000" y1="0" x2="2000" y2="0"><stop offset="0" stop-color="#00D862"/><stop offset=".4" stop-color="#00A651"/><stop offset=".7" stop-color="#0066CC"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs><g id="cam">${w.ground}${w.build}${ac}${w.front}<rect x="-7000" y="-5000" width="14000" height="10000" fill="#fff" opacity=".35"/>${net}${pk}${nd}</g></svg>`;
+ const cam=document.getElementById('cam'),T=12,o={t:0};
+ const paint=()=>{const t=o.t,th=t/T*Math.PI*2,c=P(Math.cos(th)*7,-4+Math.sin(th)*5);cam.setAttribute('transform',`translate(960 540) scale(${.36+.012*Math.sin(th)}) translate(${-c[0]} ${-c[1]})`);
+   a.forEach((v,i)=>{const f=((t+v[4])%T)/T,x=v[0]+(v[2]-v[0])*f,y=v[1]+(v[3]-v[1])*f,p=P(x,y);document.getElementById('v'+i).setAttribute('transform',`translate(${p[0]} ${p[1]})`)});
+   pairs.forEach((_,i)=>{const pth=document.getElementById('l'+i),f=((t/T*2+i*.29)%1),m=pth.getPointAtLength(f*pth.getTotalLength()),k=document.getElementById('k'+i);k.setAttribute('cx',m.x);k.setAttribute('cy',m.y);k.setAttribute('opacity',Math.min(1,Math.min(f,1-f)*10))});};
+ const tl=gsap.timeline({paused:true});
+ tl.to(o,{t:T,duration:T,ease:'none',onUpdate:paint},0);
+ paint();
+ window.__timelines['main']=tl;
+})();
+</script>
+</body></html>

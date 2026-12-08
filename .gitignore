@@ -1,0 +1,8 @@
+# Arquivos brutos e intermediários de produção (o site usa só index.html e assets/)
+*.wav
+.hyperframes/
+render.log
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db

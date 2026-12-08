@@ -1,0 +1,21 @@
+/* Base comum dos filmes: palco 1920×1080, Inter local, legendas no padrão do kit TSA */
+@font-face{font-family:'Inter';src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';src:url(fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#08284f}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#08284f;font-family:'Inter',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+#gl{position:absolute;inset:0;width:1920px;height:1080px}
+.cap{position:absolute;left:96px;bottom:110px;opacity:0;font-size:50px;font-weight:800;letter-spacing:-.02em;line-height:1.12;color:#fff;background:rgba(7,31,62,.9);border-left:5px solid #7EA6D8;padding:22px 40px 24px 34px;border-radius:0 10px 10px 0}
+.cap small{display:block;font-size:26px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7EA6D8;margin-bottom:10px}
+.lbl{position:absolute;left:0;top:0;opacity:0;display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;white-space:nowrap}
+.lbl i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(126,166,216,.35)}
+.lbl span{background:rgba(7,31,62,.88);border:1px solid rgba(126,166,216,.5);padding:8px 16px;border-radius:8px}
+#veil{position:absolute;inset:0;opacity:0;background:linear-gradient(45deg,#08284f 0%,#0b3466 52%,#0d3e7a 100%)}
+#veil::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px) 0 0/60px 60px}
+
+/* Assinatura do produto TSA DIESEL: monograma institucional original, fio e nome em Inter */
+.mk{display:inline-flex;align-items:center;gap:.4em;font-size:var(--mk,64px);line-height:1;white-space:nowrap;color:#7EA6D8}
+.mk img{height:1.02em;width:auto;display:block}
+.mk i{display:block;width:.06em;height:1.08em;background:currentColor;opacity:.4}
+.mk b{font-weight:900;letter-spacing:.03em;color:#fff}
+.mk b em{font-style:normal;color:#7EA6D8;letter-spacing:.1em}

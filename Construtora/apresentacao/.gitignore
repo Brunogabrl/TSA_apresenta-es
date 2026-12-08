@@ -1,0 +1,3 @@
+producao/audio/*.wav
+producao/video/*/.hyperframes/
+producao/video/render.log

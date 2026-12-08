@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+#c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#mk{--mk:112px;opacity:0}
+#inst{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;opacity:0}
+#inst img{height:52px;width:auto}
+#rule{width:150px;height:8px;border-radius:4px;background:#047861;margin:50px 0 40px;transform-origin:50% 50%}
+#tag{font-size:44px;font-weight:800;letter-spacing:-.018em;line-height:1.2;max-width:1000px}
+#tag span{display:inline-block;opacity:0}
+#sig{font-size:34px;font-weight:600;color:#7EA6D8;margin-top:30px;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-layout-allow-occlusion data-composition-id="main" data-start="0" data-duration="9" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="9" width="1920" height="1080"></canvas>
+  <div id="c1" class="cap clip" data-start="0" data-duration="9"><small>Um caminhão, uma plataforma</small>Do pátio à próxima revisão.</div>
+  <div id="veil" class="clip" data-start="0" data-duration="9"></div>
+  <div id="c" class="clip" data-start="0" data-duration="9">
+    <div class="mk" id="mk"><img src="assets/tsa-monograma-branco.png" alt=""/><i></i><b>TSA <em>DIESEL</em></b></div>
+    <div id="sig">Desenvolvido por Tavares Sistemas e Automação</div>
+    <div id="rule"></div>
+    <p id="tag"><span>Tecnologia,</span> <span>automação</span> <span>e</span> <span>inovação</span> <span>para</span> <span>transformar</span> <span>ideias</span> <span>em</span> <span>soluções.</span></p>
+  </div>
+  <div id="inst" class="clip" data-start="0" data-duration="9"><img src="assets/tsa-logo-branca.png" alt="TSA, Tavares Sistemas e Automação"/></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('#c1', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .45, ease: 'power3.out' }, .5);
+  tl.to('#c1', { opacity: 0, x: -16, duration: .3, ease: 'power2.in' }, 3.7);
+  tl.fromTo('#veil', { opacity: 0 }, { opacity: .94, duration: .9, ease: 'power2.inOut' }, 3.9);
+  tl.fromTo('#mk', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' }, 4.5);
+  tl.fromTo('#sig', { opacity: 0 }, { opacity: 1, duration: .6 }, 4.9);
+  tl.fromTo('#inst', { opacity: 0 }, { opacity: 1, duration: .6 }, 6.2);
+  tl.fromTo('#rule', { scaleX: 0 }, { scaleX: 1, duration: .8, ease: 'expo.out' }, 4.9);
+  tl.fromTo('#tag span', { opacity: 0, y: 12, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .4, stagger: .08, ease: 'power3.out' }, 5.1);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { palco, caminhao, camera, clamp01 } from './assets/caminhao.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+async function build() {
+  await document.fonts.ready;
+  const S = palco(document.getElementById('gl'));
+  const T = caminhao(S.scene);
+  const cam = camera([
+    [0, [12.5, 3.4, 9.5], [4.4, 1.5, 0], 32],
+    [4.5, [5.5, 2.6, 13.5], [4.2, 1.6, 0], 30],
+    [9, [2.5, 3.2, 14.5], [4.2, 1.8, 0], 30]
+  ]);
+  render = t => {
+    cam(S.camera, t);
+    T.revelar(100);
+    T.raioX(.35 * clamp01(t / 1.2));
+    T.brilho(.25 + .2 * clamp01((t - 1) / 2));
+    S.draw();
+  };
+  render(window.__hfSeekT || 0);
+}
+window.__hf.buildReady.mundo = build();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body>
+</html>

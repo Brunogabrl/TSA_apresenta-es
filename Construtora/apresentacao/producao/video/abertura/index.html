@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+#tags{position:absolute;inset:0}
+#tags svg{position:absolute;inset:0;width:1920px;height:1080px}
+.tg{position:absolute;left:0;top:0;opacity:0;font-size:28px;font-weight:600;color:#252525;white-space:nowrap;display:flex;align-items:center;gap:12px;background:#fff;padding:6px 12px;box-shadow:0 0 0 1px #D9DADD}
+.tg u{display:block;width:92px;height:9px;background:#E4E5E8;text-decoration:none;position:relative;overflow:hidden}
+.tg u b{position:absolute;left:0;top:0;bottom:0;background:#252525}
+.ob{position:absolute;left:0;top:0;opacity:0;font:500 28px 'Plex',monospace;color:#fff;background:#252525;padding:6px 11px;white-space:nowrap}
+#iris{position:absolute;inset:0;background:#fff;opacity:0}
+#final{position:absolute;left:150px;right:150px;top:0;bottom:130px;display:flex;flex-direction:column;justify-content:center}
+#fk{font:500 28px 'Plex',monospace;color:#C62828;opacity:0}
+#ft{font-size:104px;line-height:1.03;font-weight:650;font-stretch:112%;letter-spacing:-.028em;margin-top:18px}
+#ft span{display:inline-block;opacity:0}
+#ft em{font-style:normal;color:#C62828}
+#band{position:absolute;left:150px;right:150px;bottom:72px;height:60px;display:flex;align-items:center;gap:20px;font-size:28px;color:#55585E;opacity:0}
+#band img{height:40px;width:auto}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="17" width="1920" height="1080"></canvas>
+  <div id="tags" class="clip" data-start="0" data-duration="17">
+    <svg id="lead"></svg>
+    <div class="tg" id="g0">Fundação<u><b></b></u></div>
+    <div class="tg" id="g1">Estrutura<u><b></b></u></div>
+    <div class="tg" id="g2">Alvenaria<u><b></b></u></div>
+    <div class="tg" id="g3">Instalações<u><b></b></u></div>
+    <div class="tg" id="g4">Acabamentos<u><b></b></u></div>
+    <div class="ob" id="oA">Obra Residencial A</div>
+    <div class="ob" id="oB">Obra Comercial B</div>
+    <div class="ob" id="oC">Obra Industrial C</div>
+    <div class="ob" id="oD">Obra Residencial D</div>
+  </div>
+  <div id="c1" class="cap clip" data-start="0" data-duration="17"><i></i>Toda obra começa em um projeto.</div>
+  <div id="c2" class="cap clip" data-start="0" data-duration="17"><i></i>Cada etapa tem um custo.</div>
+  <div id="c3" class="cap clip" data-start="0" data-duration="17"><i></i>E elas não acontecem uma de cada vez.</div>
+  <div id="c4" class="cap clip" data-start="0" data-duration="17"><i></i>O controle precisa enxergar todas.</div>
+  <div id="iris" class="clip" data-start="0" data-duration="17"></div>
+  <div id="final" class="clip" data-start="0" data-duration="17">
+    <div id="fk">Proposta conceitual de sistema</div>
+    <h1 id="ft"><span>Gestão</span> <span>financeira</span> <span>e</span> <span>operacional</span> <span>para</span> <span><em>construtoras.</em></span></h1>
+  </div>
+  <div id="band" class="clip" data-start="0" data-duration="17"><span>Apresentação desenvolvida pela</span><img src="assets/tsa-logo-preta.png" alt="TSA"/></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const cap = (id, a, b) => {
+    tl.fromTo('#' + id, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .22, ease: 'power3.out' }, a);
+    tl.fromTo('#' + id + ' i', { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.out' }, a);
+    tl.to('#' + id, { opacity: 0, filter: 'blur(6px)', duration: .2, ease: 'power2.in' }, b);
+  };
+  cap('c1', .55, 3.1); cap('c2', 3.9, 7); cap('c3', 7.7, 10.6); cap('c4', 11, 13.2);
+  tl.fromTo('#iris', { opacity: 1, clipPath: 'circle(0px at 960px 540px)' }, { opacity: 1, clipPath: 'circle(1200px at 960px 540px)', duration: .9, ease: 'power3.inOut' }, 13.25);
+  tl.to('#fk', { opacity: 1, duration: .4 }, 13.9);
+  tl.fromTo('#ft span', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: .16, stagger: .09, ease: 'power3.out' }, 14);
+  tl.fromTo('#band', { opacity: 0 }, { opacity: 1, duration: .6 }, 14.9);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { THREE, palco, Edificio, Grua, Tracos, planta, rotulo, trilha, arvores, projetar, clamp01, cubicOut } from './assets/mundo.js';
+
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+
+async function build() {
+  await Promise.all([document.fonts.load("500 56px 'Plex'"), document.fonts.ready]);
+  const P = palco(document.getElementById('gl'));
+  const { scene, camera, renderer, pal } = P;
+
+  // quatro obras em torno de um cruzamento; a principal é a primeira a subir
+  const A = new Edificio(scene, pal, { x: 0, z: 0, nx: 6, ny: 4, bay: 4.5, floors: 10, start: 3.2, rate: .42, facade: 1.7 });
+  const B = new Edificio(scene, pal, { x: -4, z: 84, nx: 5, ny: 4, bay: 4.5, floors: 6, start: 6.8, rate: .5, facade: 1.5 });
+  const C = new Edificio(scene, pal, { x: 92, z: -6, nx: 9, ny: 6, bay: 5, floors: 3, start: 7.2, rate: .7, facade: 1.8 });
+  const Dd = new Edificio(scene, pal, { x: 90, z: 88, nx: 4, ny: 4, bay: 4.5, floors: 14, start: 7, rate: .3, built: 8, facade: .9 });
+  const obras = [A, B, C, Dd];
+  const gruas = [
+    new Grua(scene, pal, { x: -21, z: -14, h: 46, a0: .4, speed: .22, from: 3.6 }),
+    new Grua(scene, pal, { x: 62, z: 8, h: 30, a0: 2.4, speed: -.18, from: 7.4, jib: 22 }),
+    new Grua(scene, pal, { x: 20, z: 96, h: 34, a0: 4, speed: .2, from: 7.2, jib: 22 })
+  ];
+
+  // vias discretas
+  const road = (x, z, w, d) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, .04, d), pal.road); m.position.set(x, .02, z); m.receiveShadow = true; scene.add(m); };
+  road(38, 36, 520, 13); road(38, 36, 13, 520);
+  const trees = [];
+  for (let i = -18; i <= 18; i++) { if (Math.abs(i * 13) > 12) { trees.push([38 + i * 13, 26], [38 + i * 13, 47], [28, 36 + i * 13], [49, 36 + i * 13]); } }
+  arvores(scene, pal, trees.filter(t => !(t[0] < 34 && t[1] < 34)));
+
+  // planta da obra principal
+  const tr = new Tracos(scene);
+  planta(tr, pal, A, .25, 2.3);
+  const r1 = rotulo(scene, '27,00', 0, 18.5, { size: 2.6, color: '#C62828', anchor: 1 });
+  const r2 = rotulo(scene, 'Planta baixa · Pavimento tipo', -13.5, -15.4, { size: 2.2, color: '#55585E' });
+  [r1, r2].forEach(r => { r.material.depthTest = false; });
+
+  // as linhas que ligam tudo ao centro
+  const H = [38, 36];
+  const R = [
+    { pts: [[0, 12], [0, 34.5], H], t: 11 },
+    { pts: [[15, 84], [36.5, 84], [36.5, 36], H], t: 11.15 },
+    { pts: [[92, 11], [92, 37.5], H], t: 11.3 },
+    { pts: [[79, 88], [39.5, 88], [39.5, 36], H], t: 11.45 }
+  ];
+  R.forEach(r => { let t = r.t; for (let i = 0; i < r.pts.length - 1; i++) { const a = r.pts[i], b = r.pts[i + 1], L = Math.hypot(a[0] - b[0], a[1] - b[1]), d = L / 110; tr.add(a, b, pal.red, { w: .7, t0: t, d: d * 1.6, y: .08 }); t += d; } });
+  const hub = new THREE.Mesh(new THREE.BoxGeometry(6, .3, 6), pal.red); hub.position.set(H[0], .15, H[1]); hub.visible = false; scene.add(hub);
+
+  const moveCam = trilha([
+    [0, [0, 100, 4.1], [0, 0, 5], 30],
+    [2.7, [3, 86, 12], [0, 0, 5], 30],
+    [4.7, [46, 44, 72], [3, 9, 0], 32],
+    [7.2, [78, 36, 62], [4, 17, 0], 32],
+    [9.8, [158, 140, 205], [46, 8, 40], 34],
+    [12.2, [66, 210, 96], [38, 0, 36], 34],
+    [14.2, [38.1, 320, 36.3], [38, 0, 36], 30],
+    [17, [38.1, 320, 36.3], [38, 0, 36], 30]
+  ]);
+
+  const tags = [0, 1, 2, 3, 4].map(i => document.getElementById('g' + i));
+  const tagB = tags.map(e => e.querySelector('b'));
+  const lead = document.getElementById('lead');
+  lead.innerHTML = tags.map(() => '<line stroke="#C62828" stroke-width="2"/>').join('');
+  const lines = Array.from(lead.children);
+  const obs = ['A', 'B', 'C', 'D'].map(k => document.getElementById('o' + k));
+  const FL = [0, 2, 4, 6, 8];
+  const anchor = new THREE.Vector3();
+
+  render = t => {
+    obras.forEach(o => o.update(t)); gruas.forEach(g => g.update(t)); tr.update(t);
+    r1.material.opacity = clamp01((t - 2) / .4) * (1 - clamp01((t - 3.2) / .4));
+    r2.material.opacity = r1.material.opacity;
+    hub.visible = t > 12.4; hub.scale.setScalar(Math.max(.01, cubicOut(clamp01((t - 12.4) / .5))));
+    moveCam(camera, t);
+    camera.updateMatrixWorld();
+
+    // etiquetas de etapa, presas ao edifício em projeção
+    tags.forEach((e, i) => {
+      const t0 = A.t0(FL[i]) + .35;
+      const op = clamp01((t - t0) / .22) * (1 - clamp01((t - 7.5) / .3));
+      e.style.opacity = op; lines[i].style.opacity = op;
+      if (op <= 0) return;
+      anchor.set(A.x + A.W / 2, .22 + (FL[i] + .6) * 3.4, A.z + A.D / 2);
+      const [x, y] = projetar(anchor, camera);
+      const lx = x + 110 + i * 6, ly = y - 24;
+      e.style.transform = `translate(${lx}px,${ly - 22}px)`;
+      tagB[i].style.width = 100 * cubicOut(clamp01((t - t0 - .1) / .9)) * [1, .86, .7, .5, .3][i] + '%';
+      lines[i].setAttribute('x1', x); lines[i].setAttribute('y1', y); lines[i].setAttribute('x2', lx); lines[i].setAttribute('y2', ly);
+    });
+    obs.forEach((e, i) => {
+      const op = clamp01((t - 8.6 - i * .15) / .25) * (1 - clamp01((t - 12.5) / .3));
+      e.style.opacity = op;
+      if (op <= 0) return;
+      const o = obras[i];
+      anchor.set(o.x, o.t0(o.floors) > t ? 18 : o.H + 3, o.z);
+      const [x, y] = projetar(anchor, camera);
+      e.style.transform = `translate(${Math.max(40, Math.min(1560, x - 90))}px,${Math.max(30, Math.min(960, y - 46))}px)`;
+    });
+    P.draw();
+  };
+  render(window.__hfSeekT || 0);
+}
+window.__hf.buildReady.mundo = build();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body>
+</html>

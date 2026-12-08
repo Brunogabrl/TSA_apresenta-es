@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/hub/guard.js"></script>
+<title>JR Ramos | Gestão integrada de requisições, compras e estoque</title>
+<meta name="description" content="Apresentação comercial desenvolvida pela TSA: Tavares Sistemas e Automação.">
+<link rel="icon" type="image/png" href="assets/img/logo-jr-ramos.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/scenes.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/hud.css">
+</head>
+<body>
+
+<main id="viewport">
+  <div id="stage" aria-live="polite">
+    <div id="scenes"></div>
+
+    <header id="brand" aria-hidden="true">
+      <img src="assets/img/logo-jr-ramos.png" alt="">
+      <span id="brand-chapter"></span>
+    </header>
+
+    <div id="film" hidden>
+      <video id="film-video" muted playsinline preload="auto"></video>
+    </div>
+
+    <div id="chapter" aria-hidden="true">
+      <div class="ch-num"></div>
+      <div class="ch-rule"></div>
+      <div class="ch-title"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Tela inicial: o clique libera tela cheia e áudio, conforme as regras do navegador -->
+<section id="gate">
+  <div class="gate-card">
+    <img class="gate-logo" src="assets/img/logo-jr-ramos.png" alt="JR Ramos">
+    <p class="gate-kicker">Proposta de sistema personalizado</p>
+    <h1>Gestão integrada de requisições, compras e estoque.</h1>
+    <div class="gate-actions">
+      <button id="start-narr" class="btn-primary"><i class="fa">&#xf04b;</i> Iniciar apresentação</button>
+      <button id="start-free" class="btn-ghost"><i class="fa">&#xf00a;</i> Navegação livre</button>
+    </div>
+    <label class="gate-sound"><input type="checkbox" id="gate-audio" checked> <span>Trilha sonora em volume baixo</span></label>
+    <p class="gate-keys"><kbd>→</kbd> avançar <kbd>←</kbd> voltar <kbd>Espaço</kbd> pausar <kbd>F</kbd> tela cheia <kbd>G</kbd> índice <kbd>?</kbd> atalhos</p>
+  </div>
+  <footer class="gate-foot"><img src="assets/img/tsa-logo-preta.png" alt="TSA, Tavares Sistemas e Automação"></footer>
+</section>
+
+<!-- Índice de cenas -->
+<nav id="index" hidden aria-label="Índice de cenas">
+  <div class="idx-head">
+    <h2>Índice da apresentação</h2>
+    <button id="idx-close" class="hud-btn" aria-label="Fechar índice"><i class="fa">&#xf00d;</i></button>
+  </div>
+  <div id="idx-grid"></div>
+</nav>
+
+<!-- Ajuda -->
+<aside id="help" hidden aria-label="Atalhos de teclado">
+  <h2>Atalhos de teclado</h2>
+  <dl>
+    <dt><kbd>→</kbd> <kbd>PgDn</kbd></dt><dd>Avançar etapa</dd>
+    <dt><kbd>←</kbd> <kbd>PgUp</kbd></dt><dd>Voltar etapa</dd>
+    <dt><kbd>Shift</kbd> + <kbd>→</kbd> <kbd>←</kbd></dt><dd>Próxima ou cena anterior</dd>
+    <dt><kbd>Espaço</kbd></dt><dd>Pausar ou retomar</dd>
+    <dt><kbd>F</kbd></dt><dd>Tela cheia</dd>
+    <dt><kbd>G</kbd></dt><dd>Índice de cenas</dd>
+    <dt><kbd>L</kbd></dt><dd>Alternar narrativa e navegação livre</dd>
+    <dt><kbd>A</kbd></dt><dd>Avanço automático</dd>
+    <dt><kbd>M</kbd></dt><dd>Ligar ou desligar a trilha</dd>
+    <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeira ou última cena</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Fechar painéis</dd>
+  </dl>
+  <button id="help-close" class="btn-ghost">Fechar</button>
+</aside>
+
+<div id="pause-flag" hidden><i class="fa">&#xf04c;</i> Pausado</div>
+<div id="rotate-hint" hidden>
+  <i class="fa">&#xf3cd;</i> Gire o aparelho para ver as telas maiores
+  <button id="rotate-close" aria-label="Dispensar aviso"><i class="fa">&#xf00d;</i></button>
+</div>
+
+<!-- Controles -->
+<div id="hud">
+  <div id="hud-bar">
+    <button class="hud-btn" id="b-prev" aria-label="Voltar" title="Voltar (←)"><i class="fa">&#xf053;</i></button>
+    <button class="hud-btn hud-main" id="b-play" aria-label="Pausar" title="Pausar ou retomar (Espaço)"><i class="fa">&#xf04c;</i></button>
+    <button class="hud-btn" id="b-next" aria-label="Avançar" title="Avançar (→)"><i class="fa">&#xf054;</i></button>
+    <div id="hud-label"><b id="hud-n">01 / 12</b><span id="hud-title"></span></div>
+    <button class="hud-btn hud-tx" id="b-mode" title="Alternar modo (L)" aria-label="Alternar modo"><span>Narrativa</span></button>
+    <button class="hud-btn" id="b-auto" aria-pressed="true" title="Avanço automático (A)" aria-label="Avanço automático"><i class="fa">&#xf2f9;</i></button>
+    <button class="hud-btn" id="b-index" title="Índice (G)" aria-label="Abrir índice"><i class="fa">&#xf00a;</i></button>
+    <div id="vol">
+      <button class="hud-btn" id="b-audio" title="Trilha sonora (M)" aria-label="Ligar ou desligar a trilha"><i class="fa">&#xf6a9;</i></button>
+      <input id="vol-range" type="range" min="0" max="100" value="35" aria-label="Volume da trilha">
+    </div>
+    <button class="hud-btn" id="b-full" title="Tela cheia (F)" aria-label="Tela cheia"><i class="fa">&#xf065;</i></button>
+    <button class="hud-btn" id="b-help" title="Atalhos (?)" aria-label="Atalhos de teclado"><i class="fa">&#x3f;</i></button>
+  </div>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<div id="steps" role="status"><span class="dots"></span><b id="steps-n"></b><span class="steps-next">Próxima cena <i class="fa">&#xf054;</i></span></div>
+
+<audio id="music" src="assets/audio/trilha.mp3" loop preload="none"></audio>
+
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/iso.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/kit.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/scenes/s01.js"></script>
+<script src="assets/js/scenes/s02.js"></script>
+<script src="assets/js/scenes/s03.js"></script>
+<script src="assets/js/scenes/s04.js"></script>
+<script src="assets/js/scenes/s05.js"></script>
+<script src="assets/js/scenes/s06.js"></script>
+<script src="assets/js/scenes/s07.js"></script>
+<script src="assets/js/scenes/s08.js"></script>
+<script src="assets/js/scenes/s09.js"></script>
+<script src="assets/js/scenes/s10.js"></script>
+<script src="assets/js/scenes/s11.js"></script>
+<script src="assets/js/scenes/s12.js"></script>
+<script>Deck.boot();</script>
+</body>
+</html>

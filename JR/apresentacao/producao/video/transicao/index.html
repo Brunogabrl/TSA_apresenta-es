@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/iso.js"></script>
+<style>
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Inter',sans-serif;color:#141A24}
+
+.scrap{position:absolute;width:236px;height:150px;background:#fff;border:1px solid #DDE3EB;border-radius:12px;box-shadow:0 14px 34px -14px rgba(15,42,90,.22);padding:18px 20px;font-weight:600;font-size:21px;color:#1E2A3A;opacity:0}
+.scrap b{display:block;width:34px;height:4px;border-radius:2px;margin-bottom:12px}
+.scrap u{display:block;height:9px;border-radius:5px;background:#EDF0F4;margin-top:11px;text-decoration:none}
+#app{position:absolute;left:460px;top:220px;width:1000px;height:640px;border-radius:18px;background:#fff;border:1px solid #DDE3EB;box-shadow:0 40px 90px -40px rgba(15,42,90,.35);overflow:hidden;opacity:0}
+#bar{height:7px;background:linear-gradient(90deg,#00D862,#00A651 25%,#0066CC 75%,#1E3A8A);transform-origin:0 50%}
+#side{position:absolute;left:0;top:7px;bottom:0;width:210px;background:#171717;padding:30px 24px}
+#side u{display:block;height:11px;border-radius:6px;background:#404040;margin-bottom:26px}
+#side u:first-child{background:#00D862;width:70%}
+#main{position:absolute;left:236px;right:26px;top:37px;bottom:26px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:18px}
+.mod{border:1px solid #E6EAF0;border-radius:12px;padding:18px;opacity:0}
+.mod b{display:block;width:36px;height:36px;border-radius:10px;background:#171717;margin-bottom:16px}
+.mod u{display:block;height:9px;border-radius:5px;background:#EDF0F4;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+  <div id="scraps" class="clip" data-start="0" data-duration="4.5"></div>
+  <div id="app" class="clip" data-start="0" data-duration="4.5">
+    <div id="bar"></div><div id="side"><u></u><u></u><u></u><u></u><u></u><u></u></div>
+    <div id="main"><div class="mod"><b></b><u></u><u></u></div><div class="mod"><b></b><u></u><u></u></div><div class="mod"><b></b><u></u><u></u></div><div class="mod"><b></b><u></u><u></u></div><div class="mod"><b></b><u></u><u></u></div><div class="mod"><b></b><u></u><u></u></div></div>
+  </div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+(function(){
+ const items=['Solicitação','Planilha','E-mail','Cotação','Pedido','Aprovação','Nota fiscal','Entrega','Requisição','Fornecedor','Estoque','Transferência'];
+ const pos=[[90,120,-9],[420,60,6],[800,110,-4],[1210,70,8],[1570,150,-6],[120,470,7],[1600,520,-8],[220,800,-5],[640,830,9],[1040,850,-7],[1400,800,5],[1660,860,-3]];
+ const cols=['#00D862','#0066CC','#1E3A8A','#00A651'];
+ const box=document.getElementById('scraps');
+ items.forEach((t,i)=>{const d=document.createElement('div');d.className='scrap';d.id='s'+i;d.innerHTML=`<b style="background:${cols[i%4]}"></b>${t}<u></u><u style="width:62%"></u>`;d.style.left=pos[i][0]+'px';d.style.top=pos[i][1]+'px';box.appendChild(d)});
+ const tl=gsap.timeline({paused:true});
+ items.forEach((t,i)=>{
+   tl.fromTo('#s'+i,{opacity:0,y:40,rotation:pos[i][2]*1.8,scale:.92},{opacity:1,y:0,rotation:pos[i][2],scale:1,duration:.5,ease:'power3.out'},.05+i*.07);
+   tl.to('#s'+i,{x:(960-118-pos[i][0]),y:(540-75-pos[i][1]),rotation:0,scale:.5,duration:.8,ease:'power3.inOut'},1.35+i*.03);
+   tl.to('#s'+i,{opacity:0,duration:.18,ease:'power2.in'},2.08+i*.03);
+ });
+ tl.fromTo('#app',{opacity:0,scale:.55,y:18},{opacity:1,scale:1,y:0,duration:.8,ease:'power3.out'},2.1);
+ tl.fromTo('#bar',{scaleX:0},{scaleX:1,duration:.9,ease:'power3.inOut'},2.2);
+ tl.fromTo('#side u',{opacity:0,x:-14},{opacity:1,x:0,duration:.35,stagger:.05,ease:'power3.out'},2.45);
+ tl.fromTo('.mod',{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.45,stagger:.08,ease:'power3.out'},2.55);
+ tl.to('#app',{y:-8,duration:1.2,ease:'sine.inOut'},3.28);
+ window.__timelines['main']=tl;
+})();
+</script>
+</body></html>

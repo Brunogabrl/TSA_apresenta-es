@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/iso.js"></script>
+<style>
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Inter';src:url(assets/fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fff;font-family:'Inter',sans-serif;color:#171717}
+#stage{position:absolute;inset:0}
+#tilt-a,#tilt-b{position:absolute;left:0;right:0;height:300px;backdrop-filter:blur(5px);pointer-events:none}
+#tilt-a{top:0;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+#tilt-b{bottom:0;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,0) 55%,rgba(226,232,240,.55) 100%)}
+.cap{position:absolute;left:96px;bottom:88px;font-size:46px;font-weight:600;letter-spacing:-.024em;line-height:1.06;opacity:0;color:#fff;background:#171717;padding:24px 34px 26px;border-radius:14px}
+.cap i{display:block;width:64px;height:4px;border-radius:2px;margin-bottom:16px;background:linear-gradient(90deg,#00D862,#0066CC)}
+.sh{position:absolute;top:0;bottom:0;width:50%;background:#171717}#shL{left:0}#shR{right:0}
+#sh-rule{position:absolute;left:50%;top:50%;width:360px;height:3px;margin:-1px 0 0 -180px;background:linear-gradient(90deg,#00D862,#0066CC);transform-origin:50% 50%}
+#band{position:absolute;left:0;right:0;bottom:0;height:150px;background:#171717;color:#D1D5DB;display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:500;letter-spacing:.005em}
+#final{position:absolute;left:0;right:0;top:0;bottom:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#logo{width:640px;height:auto;opacity:0}
+#rule{width:0;height:3px;border-radius:2px;margin:44px 0 30px;background:linear-gradient(90deg,#00D862,#00A651 25%,#0066CC 75%,#1E3A8A)}
+#tag{font-size:34px;font-weight:500;letter-spacing:-.015em;color:#262626;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <div id="stage" class="clip" data-start="0" data-duration="12"></div>
+  <div id="tilt-a" class="clip" data-start="0" data-duration="12"></div>
+  <div id="tilt-b" class="clip" data-start="0" data-duration="12"></div>
+  <div id="vig" class="clip" data-start="0" data-duration="12"></div>
+    <div id="c1" class="cap clip" data-start="0" data-duration="12"><i></i>Materiais chegam.</div>
+  <div id="c2" class="cap clip" data-start="0" data-duration="12"><i></i>Equipes, frota, unidades.</div>
+  <div id="c3" class="cap clip" data-start="0" data-duration="12"><i></i>Cada movimentação importa.</div>
+  <div id="c4" class="cap clip" data-start="0" data-duration="12"><i></i>Uma operação integrada.</div>
+  <div id="final" class="clip" data-start="0" data-duration="12">
+    <img id="logo" src="assets/logo-jr-ramos.png" alt="JR Ramos"/>
+    <div id="rule"></div>
+    <div id="tag">Gestão integrada de requisições, compras e estoque.</div>
+  </div>
+  <div id="band" class="clip" data-start="0" data-duration="12"><span id="cred">Apresentação desenvolvida pela TSA.</span></div>
+  <div id="shL" class="sh clip" data-start="0" data-duration="12"></div>
+  <div id="shR" class="sh clip" data-start="0" data-duration="12"></div>
+  <div id="sh-rule" class="clip" data-start="0" data-duration="12"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function(){
+  const {P,NODES,PAL,mulberry} = Iso;
+  const w = Iso.world(), rng = mulberry(11);
+  const actors = [], chips = [];
+  let actorSvg = '';
+  function actor(id, inner, a, b, t0, dur, flip, ease){
+    actorSvg += `<g id="${id}"><g transform="${flip?'scale(-1,1)':''}">${inner}</g></g>`;
+    actors.push({id,a,b,t0,dur,ease});
+  }
+  // via principal (y=14), sentido +x. O caminhão herói conduz a câmera.
+  actor('t1',Iso.truck(PAL.green,PAL.blue),[-104,15.8],[-3,15.8],0,5.1,false,'power2.out');
+  actor('t2',Iso.truck(PAL.mid,PAL.green),[-132,12.2],[-14,12.2],1,7.2);
+  actor('t3',Iso.van(PAL.mid),[-34,15.8],[96,15.8],0,7);
+  actor('t4',Iso.truck(PAL.green,'#8A94A3'),[41.7,-30],[41.7,66],2,7,true);
+  actor('t5',Iso.van(PAL.green),[-100,-44.2],[20,-44.2],.5,8);
+  actor('t6',Iso.truck(PAL.mid,PAL.blue),[-32.3,-60],[-32.3,70],1.2,8,true);
+  actor('f1',Iso.forklift(),[-8,-13.4],[6,-13.4],0,5);
+  actor('f2',Iso.forklift(),[-24,-1],[-4,-1],1,5.2);
+  // pessoas
+  const people=[[-26,6,-14,6],[-12,9.5,-2,9.5],[-3,3,5,3],[12,6.5,24,6.5],[22,-5,30,-5],[-18,-12,-8,-12],[2,-13,-4,-13],[28,-14,28,-2],[-12,44,-4,44],[-2,60,-2,48],[50,44,60,44],[62,60,62,50],[-66,48,-56,48],[-80,48,-72,48],[-60,-22,-50,-22],[-84,-8,-74,-8],[56,-12,64,-12]];
+  people.forEach((p,i)=>actor('p'+i,Iso.person(i%3?PAL.jr:'#F2B233',i%2?PAL.mid:PAL.green),[p[0],p[1]],[p[2],p[3]],rng()*1.2,7+rng()*3));
+
+  // nós e conexões
+  const hub = P(...NODES.compras), centre = P(...NODES.almox);
+  const link=(a,b)=>{const p=P(...a),q=P(...b),mx=(p[0]+q[0])/2,my=Math.min(p[1],q[1])-200;return `M${p[0]} ${p[1]}Q${mx} ${my} ${q[0]} ${q[1]}`};
+  const pairs=[['uA','almox'],['uB','almox'],['uC','almox'],['uD','almox'],['almox','compras'],['uA','compras'],['uC','compras']];
+  let links='',nodes='',pk='';
+  pairs.forEach((p,i)=>{links+=`<path id="l${i}" d="${link(NODES[p[0]],NODES[p[1]])}" fill="none" stroke="url(#grad)" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;pk+=`<circle id="k${i}" r="14" fill="#fff" stroke="#00A651" stroke-width="7" opacity="0"/>`});
+  Object.keys(NODES).forEach(k=>{const p=P(...NODES[k]);nodes+=`<g id="n${k}" transform="translate(${p[0]} ${p[1]})" opacity="0"><circle r="58" fill="#00D862" opacity=".14"/><circle r="26" fill="#fff" stroke="#0066CC" stroke-width="9"/><circle r="10" fill="#00A651"/></g>`});
+  const chip=(id,txt,n)=>{const p=P(...NODES[n]),wd=txt.length*11.6+44;chips.push({id,p});return `<g id="${id}" opacity="0"><g transform="translate(${-wd/2} -84)"><rect width="${wd}" height="46" rx="23" fill="#fff" stroke="#DCE2EA"/><text x="${wd/2}" y="30" text-anchor="middle" font-family="Inter" font-size="21" font-weight="600" fill="#1E2A3A">${txt}</text></g></g>`};
+  const chipSvg=chip('c-almox','Almoxarifado central','almox')+chip('c-compras','Compras','compras')+chip('c-a','Unidade operacional','uA')+chip('c-b','Unidade operacional','uB')+chip('c-c','Frota e equipamentos','uC')+chip('c-d','Unidade operacional','uD');
+
+  document.getElementById('stage').innerHTML =
+   `<svg width="1920" height="1080" viewBox="0 0 1920 1080">${w.defs}
+    <defs><linearGradient id="grad" gradientUnits="userSpaceOnUse" x1="-2000" y1="0" x2="2000" y2="0"><stop offset="0" stop-color="#00D862"/><stop offset=".4" stop-color="#00A651"/><stop offset=".7" stop-color="#0066CC"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+    <g id="cam"><g id="ground">${w.ground}</g><g id="back">${w.build}</g><g id="actors">${actorSvg}</g><g id="front">${w.front}</g>
+    <rect id="veil" x="-7000" y="-5000" width="14000" height="10000" fill="#fff" opacity="0"/><g id="net"><g id="links">${links}</g>${pk}${nodes}${chipSvg}</g></g></svg>`;
+
+  const cam = document.getElementById('cam');
+  const c = {x:P(-60,15)[0], y:P(-60,15)[1], s:1.5};
+  const paintCam=()=>{cam.setAttribute('transform',`translate(960 ${540}) scale(${c.s}) translate(${-c.x} ${-c.y})`);
+    chips.forEach(k=>document.getElementById(k.id).setAttribute('transform',`translate(${k.p[0]} ${k.p[1]}) scale(${1/c.s})`));};
+
+  const tl = gsap.timeline({paused:true, onUpdate:paintCam});
+  // atores
+  actors.forEach(a=>{
+    const o={t:0},el=document.getElementById(a.id);
+    const put=()=>{const x=a.a[0]+(a.b[0]-a.a[0])*o.t,y=a.a[1]+(a.b[1]-a.a[1])*o.t,p=P(x,y);el.setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`)};
+    put();
+    tl.to(o,{t:1,duration:a.dur,ease:a.ease||'sine.inOut',onUpdate:put},a.t0);
+  });
+  // câmera: um único plano-sequência, do chão ao todo
+  const q=(x,y,z=0)=>{const p=P(x,y,z);return{x:p[0],y:p[1]}};
+  tl.fromTo(c,{...q(-82,18),s:1.62},{...q(-2,10),s:1.22,duration:5.1,ease:'power2.out'},0);
+  tl.to(c,{...q(0,-4),s:.31,duration:2.8,ease:'power2.inOut'},5.5);
+  tl.to('#tilt-a,#tilt-b',{opacity:0,duration:1.4,ease:'power2.out'},5.3);
+
+  // legendas: sobem rápido, saem mais rápido
+  [['#c1',1.25,3.5],['#c2',3.8,5.4],['#c3',5.75,7.3],['#c4',7.75,9.05]].forEach(([s,a,b])=>{
+    tl.fromTo(s,{opacity:0,y:34},{opacity:1,y:0,duration:.55,ease:'power3.out'},a);
+    tl.fromTo(s+' i',{scaleX:0,transformOrigin:'0 50%'},{scaleX:1,duration:.7,ease:'power3.out'},a+.08);
+    tl.to(s,{opacity:0,y:-16,duration:.26,ease:'power2.in'},b);
+  });
+
+  // abertura: as portas grafite se abrem sobre a chegada do caminhão
+  tl.fromTo('#sh-rule',{scaleX:0},{scaleX:1,duration:.4,ease:'power3.out'},.05);
+  tl.to('#sh-rule',{opacity:0,duration:.2,ease:'power2.in'},.5);
+  tl.to('#shL',{xPercent:-100,duration:.95,ease:'power3.inOut'},.5);
+  tl.to('#shR',{xPercent:100,duration:.95,ease:'power3.inOut'},.5);
+  tl.fromTo('#band',{yPercent:100},{yPercent:0,duration:.8,ease:'power3.out'},9.75);
+  // nós acendem conforme a câmera sobe
+  ['almox','uC','compras','uA','uB','uD'].forEach((k,i)=>{
+    const s=5.1+i*.32;
+    tl.fromTo('#n'+k,{opacity:0,scale:.3,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:.5,ease:'back.out(2.4)'},s);
+  });
+  ['c-almox','c-c','c-compras','c-a','c-b','c-d'].forEach((k,i)=>{
+    tl.fromTo('#'+k,{opacity:0},{opacity:1,duration:.35,ease:'power2.out'},5.3+i*.3);
+    tl.to('#'+k,{opacity:0,duration:.25,ease:'power2.in'},7.9);
+  });
+  // conexões
+  pairs.forEach((_,i)=>{
+    const p=document.getElementById('l'+i),len=p.getTotalLength();
+    p.style.strokeDasharray=len; p.style.strokeDashoffset=len;
+    const st=6.9+i*.15;
+    tl.to(p,{strokeDashoffset:0,duration:.75,ease:'power2.inOut'},st);
+    const k=document.getElementById('k'+i),o={t:0};
+    const mv=()=>{const m=p.getPointAtLength(o.t*len);k.setAttribute('cx',m.x);k.setAttribute('cy',m.y)};
+    tl.set(k,{opacity:1},st+.5);
+    tl.to(o,{t:1,duration:1.1,ease:'sine.inOut',onUpdate:mv},st+.5);
+    tl.to(k,{opacity:0,duration:.2},st+1.55);
+  });
+  const ctr=q(0,-4);
+  // o mundo se recolhe em branco; a rede permanece e converge
+  tl.to('#veil',{opacity:.86,duration:1.5,ease:'power1.inOut'},7.2);
+  tl.to('#veil',{opacity:1,duration:.5,ease:'power2.in'},8.75);
+    // a rede se fecha em direção ao centro, abrindo espaço para a marca
+  tl.to('#net',{scale:.34,svgOrigin:ctr.x+' '+ctr.y,duration:.85,ease:'power3.in'},8.75);
+  tl.to('#net',{opacity:0,duration:.34,ease:'power2.in'},9.32);
+  // assinatura
+  tl.fromTo('#logo',{opacity:0,y:28,scale:.965},{opacity:1,y:0,scale:1,duration:.9,ease:'power3.out'},9.55);
+  tl.to('#rule',{width:560,duration:.8,ease:'power3.inOut'},9.85);
+  tl.fromTo('#tag',{opacity:0,y:16},{opacity:1,y:0,duration:.6,ease:'power3.out'},10.15);
+  tl.fromTo('#cred',{opacity:0,y:12},{opacity:1,y:0,duration:.6,ease:'power3.out'},10.3);
+  tl.to({}, {duration:.01}, 11.99);
+  paintCam();
+  window.__timelines['main']=tl;
+})();
+</script>
+</body>
+</html>

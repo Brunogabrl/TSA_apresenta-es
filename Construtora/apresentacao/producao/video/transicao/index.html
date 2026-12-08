@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+#q{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center}
+#q p{font-size:76px;font-weight:650;font-stretch:112%;letter-spacing:-.024em;background:#fff;padding:26px 52px 32px;opacity:0;box-shadow:0 30px 60px -30px rgba(37,37,37,.35)}
+#q em{font-style:normal;color:#C62828}
+#w{position:absolute;inset:0;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="6" width="1920" height="1080"></canvas>
+  <div id="q" class="clip" data-start="0" data-duration="6"><p id="qt">E se estivesse tudo <em>em um só lugar?</em></p></div>
+  <div id="w" class="clip" data-start="0" data-duration="6"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('#qt', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .25, ease: 'power3.out' }, 2.2);
+  tl.to('#qt', { opacity: 0, filter: 'blur(6px)', duration: .2, ease: 'power2.in' }, 4.3);
+  tl.to('#w', { opacity: 1, duration: .5, ease: 'power2.in' }, 5.1);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { THREE, palco, clamp01, smooth, mulberry } from './assets/mundo.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+
+/* Papéis desenhados em canvas: planilha, boleto, nota e orçamento */
+function folha(tipo, seed) {
+  const c = document.createElement('canvas'); c.width = 360; c.height = 500;
+  const g = c.getContext('2d'), r = mulberry(seed);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 360, 500);
+  g.fillStyle = '#7D8087';
+  if (tipo === 0) {
+    g.strokeStyle = '#D9DADD'; g.lineWidth = 2;
+    for (let y = 60; y < 460; y += 32) { g.beginPath(); g.moveTo(24, y); g.lineTo(336, y); g.stroke(); g.fillRect(36, y + 12, 60 + r() * 80, 8); g.fillRect(250 + r() * 30, y + 12, 50, 8); }
+    g.beginPath(); g.moveTo(220, 60); g.lineTo(220, 444); g.stroke();
+    g.fillStyle = '#252525'; g.fillRect(24, 28, 170, 12);
+  } else if (tipo === 1) {
+    g.fillStyle = '#252525'; g.fillRect(24, 28, 220, 16); g.fillStyle = '#B4B6BB';
+    for (let i = 0; i < 9; i++) g.fillRect(24, 80 + i * 26, 180 + r() * 130, 9);
+    g.fillStyle = '#252525'; for (let x = 24; x < 336; x += 4 + Math.floor(r() * 7)) g.fillRect(x, 380, 1 + Math.floor(r() * 4), 80);
+  } else if (tipo === 2) {
+    g.fillStyle = '#C62828'; g.fillRect(24, 28, 90, 12); g.fillStyle = '#B4B6BB';
+    for (let i = 0; i < 16; i++) g.fillRect(24, 64 + i * 25, 120 + r() * 190, 8);
+  } else {
+    g.fillStyle = '#252525'; g.fillRect(24, 28, 140, 12); g.strokeStyle = '#7D8087'; g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) { const h = 40 + r() * 90, x = 40 + i * 74; g.fillStyle = i % 2 ? '#B4B6BB' : '#252525'; g.fillRect(x, 260 - h, 52, h); }
+    g.beginPath(); g.moveTo(24, 260); g.lineTo(336, 260); g.stroke(); g.fillStyle = '#B4B6BB';
+    for (let i = 0; i < 6; i++) g.fillRect(24, 300 + i * 26, 150 + r() * 150, 8);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+window.__hf.buildReady.m = (async () => {
+  const P = palco(document.getElementById('gl'));
+  const { scene, camera, pal } = P;
+  pal.ground.color.set(0xF3F4F5);
+  scene.background = new THREE.Color(0xF3F4F5); scene.fog = null;
+  scene.children.filter(o => o.isLineSegments).forEach(o => { o.visible = false; });
+
+  const SW = 9, SH = 12.5, COLS = 8, ROWS = 4, N = COLS * ROWS, GAP = .8;
+  const texs = [0, 1, 2, 3].flatMap(k => [0, 1, 2].map(i => folha(k, k * 10 + i + 1)));
+  const geo = new THREE.BoxGeometry(SW, .08, SH), edge = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9 });
+  const r = mulberry(21), sheets = [];
+  for (let i = 0; i < N; i++) {
+    const top = new THREE.MeshStandardMaterial({ map: texs[i % texs.length], roughness: .85, emissive: 0xffffff, emissiveIntensity: 0 });
+    const m = new THREE.Mesh(geo, [edge, edge, top, edge, edge, edge]); m.castShadow = true; m.receiveShadow = true; scene.add(m);
+    const gx = (i % COLS - (COLS - 1) / 2) * (SW + GAP), gz = (Math.floor(i / COLS) - (ROWS - 1) / 2) * (SH + GAP);
+    sheets.push({
+      m, top, gx, gz,
+      sx: (r() - .5) * 118, sz: (r() - .5) * 64, sy: .1 + i * .09, rot: (r() - .5) * 2.4, tilt: (r() - .5) * .12,
+      t0: .55 + r() * 1.1, d: .95 + r() * .35, lift: 5 + r() * 9
+    });
+  }
+  // a chapa única em que tudo se transforma
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1, .12, 1), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9, transparent: true, opacity: 0 }));
+  plate.castShadow = true; scene.add(plate);
+  const W = COLS * SW + (COLS - 1) * GAP, D = ROWS * SH + (ROWS - 1) * GAP;
+  plate.scale.set(W + 1, 1, D + 1); plate.position.y = .6;
+  P.sun.position.set(-40, 120, 60);
+  render = t => {
+    for (const s of sheets) {
+      const u = smooth(smooth(clamp01((t - s.t0) / s.d)));
+      const close = smooth(clamp01((t - 3) / .7));
+      s.m.position.set(s.sx + (s.gx - s.sx) * u, s.sy * (1 - u) + .4 + Math.sin(u * Math.PI) * s.lift, s.sz + (s.gz - s.sz) * u);
+      s.m.rotation.set(s.tilt * (1 - u), s.rot * (1 - u), 0);
+      s.m.scale.set(1 + close * .1, 1, 1 + close * .07);
+      s.top.emissiveIntensity = clamp01((t - 3.1) / .8) * .9;
+    }
+    plate.visible = t > 3.7; plate.material.opacity = clamp01((t - 3.7) / .35);
+    const dive = smooth(clamp01((t - 4.3) / 1.2));
+    camera.fov = 34 - 2 * clamp01(t / 4);
+    camera.position.set(0, 118 * (1 - dive * dive) + 6 * dive * dive, .01);
+    camera.up.set(0, 0, -1); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    P.draw();
+  };
+  render(window.__hfSeekT || 0);
+})();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body></html>
