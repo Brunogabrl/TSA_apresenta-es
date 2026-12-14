@@ -132,14 +132,14 @@ Deck.add({
   mount(el) {
     const { fa, head, beats } = Kit;
     const F = [
-      ['tabela', 'Sai a planilha', 'O que a equipe faz toda segunda e terça.',
-        [['Pedidos da semana em grade, com as contas feitas', 4], ['Fechamento contra a colheita, com a regra de corte da fazenda', 7], ['Cargas por cor e separação no celular', 8], ['Entrega com canhoto, foto e recusa', 9]],
-        'Piloto com uma carga, ao lado da planilha, até ela poder sair.'],
+      ['tabela', 'Operação e portal', 'Sai a planilha, e a loja já pede pelo celular.',
+        [['Pedidos da semana em grade, com as contas feitas', 4], ['Portal: a loja pede pelo celular e a equipe confirma', 5], ['Fechamento contra a colheita, com a regra de corte da fazenda', 7], ['Cargas por cor e separação no celular', 8], ['Entrega com canhoto, foto e recusa', 9]],
+        'Piloto com uma carga e algumas lojas, ao lado da planilha.'],
       ['fatura', 'Faturar e receber', 'O dinheiro do que foi entregue.',
         [['Fatura o que foi entregue, não o que foi pedido', 10], ['NF-e por emissor homologado, com a regra do contador', 10], ['Contas a receber por rede e lembrete de vencido', 11], ['Painel do dono: vendas, atendimento e recusas', 14]],
         'A própria equipe cancela e corrige nota, dentro do prazo.'],
-      ['celular', 'Falar com o cliente', 'A loja pede sozinha, a fazenda responde.',
-        [['Portal: a loja lança o pedido pelo celular', 5], ['WhatsApp oficial: pedido recebido, saiu, entregue', 5], ['Lista de aprovações: nada sai sem OK', 12], ['Pedido fora do normal vira pergunta à loja', 12]],
+      ['celular', 'Falar com o cliente', 'A fazenda avisa, pergunta e cobra.',
+        [['WhatsApp oficial: pedido recebido, saiu, entregue', 5], ['Lista de aprovações: nada sai sem OK', 12], ['Pedido fora do normal vira pergunta à loja', 12], ['Portal completo: entrega, canhoto e notas', 5]],
         'WhatsApp pela API oficial da Meta, no número da fazenda.'],
       ['tendencia', 'Prever', 'O histórico das fases anteriores vira previsão.',
         [['O jeito de cada loja: histórico e alertas', 6], ['Sugestão do próximo pedido, aprovada pela equipe', 6], ['Venda prevista x colheita prevista', 13], ['Rastreio do lote até a loja', 13]],
