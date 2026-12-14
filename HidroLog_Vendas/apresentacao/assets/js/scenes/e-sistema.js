@@ -128,7 +128,52 @@ Deck.add({
 });
 
 Deck.add({
-  n: 16, title: 'Encerramento', icon: Kit.I.aperto, film: 'encerramento', hold: 12, dark: true, noBrand: true,
+  n: 16, title: 'Em fases', icon: Kit.I.camadas, hold: 12, interactive: true,
+  mount(el) {
+    const { fa, head, beats } = Kit;
+    const F = [
+      ['tabela', 'Sai a planilha', 'O que a equipe faz toda segunda e terça.',
+        [['Pedidos da semana em grade, com as contas feitas', 4], ['Fechamento contra a colheita, com a regra de corte da fazenda', 7], ['Cargas por cor e separação no celular', 8], ['Entrega com canhoto, foto e recusa', 9]],
+        'Piloto com uma carga, ao lado da planilha, até ela poder sair.'],
+      ['fatura', 'Faturar e receber', 'O dinheiro do que foi entregue.',
+        [['Fatura o que foi entregue, não o que foi pedido', 10], ['NF-e por emissor homologado, com a regra do contador', 10], ['Contas a receber por rede e lembrete de vencido', 11], ['Painel do dono: vendas, atendimento e recusas', 14]],
+        'A própria equipe cancela e corrige nota, dentro do prazo.'],
+      ['celular', 'Falar com o cliente', 'A loja pede sozinha, a fazenda responde.',
+        [['Portal: a loja lança o pedido pelo celular', 5], ['WhatsApp oficial: pedido recebido, saiu, entregue', 5], ['Lista de aprovações: nada sai sem OK', 12], ['Pedido fora do normal vira pergunta à loja', 12]],
+        'WhatsApp pela API oficial da Meta, no número da fazenda.'],
+      ['tendencia', 'Prever', 'O histórico das fases anteriores vira previsão.',
+        [['O jeito de cada loja: histórico e alertas', 6], ['Sugestão do próximo pedido, aprovada pela equipe', 6], ['Venda prevista x colheita prevista', 13], ['Rastreio do lote até a loja', 13]],
+        'Começa quando houver uns 3 meses de pedidos registrados.']];
+    const cena = n => 'cena ' + String(n).padStart(2, '0');
+    el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Em fases', 'Uma fase de cada vez. <em>Cada uma já em uso.</em>', 'Começa pelo que a equipe faz toda semana. A previsão vem por último, quando já existe histórico.')}</div>${beats(['Antes, entender a operação', 'Uma fase por vez, já em uso', 'A previsão vem com o histórico'])}</div>
+      <div class="fs-w"><div class="fs-0"><span class="fs-0i">${fa('busca')}</span><b>Antes de tudo, a descoberta</b><span>Visita no fechamento e na separação, lista única de lojas e produtos, pés por caixa conferidos e um protótipo aprovado pela equipe.</span></div>
+        <div class="fs-g">${F.map((f, i) => `<div class="fs-c"><div class="fs-h"><b>${i + 1}</b><span><small>Fase ${i + 1}</small><strong>${f[1]}</strong></span><span class="fs-hi">${fa(f[0])}</span></div><p>${f[2]}</p>
+          <ul>${f[3].map(x => `<li>${fa('check')}<span>${x[0]}<small>${cena(x[1])}</small></span></li>`).join('')}</ul><div class="fs-ft">${fa('info')}<span>${f[4]}</span></div></div>`).join('')}</div>
+        <div class="fs-rs"><span>${fa('ok')}<b>Cada fase entra em uso antes da próxima começar.</b> A fazenda pode parar em qualquer fase sem perder o que já usa.</span></div></div></div>`;
+  },
+  anim(tl, el) {
+    const K = Kit, { q, qa, step, rise } = K, c = qa(el, '.fs-c');
+    const fase = (i, t) => { rise(tl, c[i], t, { y: 24 }); rise(tl, qa(c[i], 'li'), t + .3, { st: .12, x: -10, y: 0 }); rise(tl, q(c[i], '.fs-ft'), t + .9); };
+    K.railIn(tl, el, .1);
+    step(tl, el, 0, .3);
+    rise(tl, q(el, '.fs-0'), .6);
+    fase(0, 1.2);
+    step(tl, el, 1, 3);
+    fase(1, 3.1);
+    fase(2, 4.4);
+    step(tl, el, 2, 6.2);
+    fase(3, 6.3);
+    rise(tl, q(el, '.fs-rs'), 7.8);
+    tl.to({}, { duration: .1 }, 9);
+    K.live(tl, el, '.fs-c', x => {
+      const on = !x.classList.contains('foco');
+      c.forEach(y => { y.classList.toggle('foco', on && y === x); y.classList.toggle('apaga', on && y !== x); });
+    });
+  }
+});
+
+Deck.add({
+  n: 17, title: 'Encerramento', icon: Kit.I.aperto, film: 'encerramento', hold: 12, dark: true, noBrand: true,
   mount(el) {
     const { fa, marca } = Kit;
     const ps = [['Validar o fluxo com a equipe', 'Responder as dúvidas abertas sobre pedidos, cortes e modalidades.'], ['Definir a regra fiscal', 'Com o contador: qual documento sai em cada caso.'],

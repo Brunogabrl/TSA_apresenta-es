@@ -65,7 +65,8 @@ números saem todos de `assets/js/data.js`.
 | 13 | Produção e venda juntas (capítulo 6) | clicar numa semana da previsão |
 | 14 | Gestão | 4 ou 8 semanas |
 | 15 | A jornada completa | |
-| 16 | Encerramento (filme) | |
+| 16 | Em fases | clicar numa fase destaca ela e apaga as outras |
+| 17 | Encerramento (filme) | |
 
 ## Filmes
 
@@ -95,6 +96,7 @@ Se a câmera do fim mudar, os marcadores da cena 01 (posições em `a-contexto.j
   dessas sugestões, para planejar, nunca contada como pedido.
 - Nenhuma mensagem sai para o cliente sem o OK de alguém da equipe, e cada OK fica registrado. A fazenda escolhe
   o que passa pela aprovação e o que sai sozinho.
+- A cena 16 mostra o que cada fase entrega, sem preço e sem prazo: preço e prazo vão só na proposta comercial.
 - Sem logotipo da Nature.
 
 ## Estrutura
@@ -116,7 +118,7 @@ testes/                    capturas e teste de cenas (Playwright)
 
 ```bash
 # PROVA_CHROME aponta para um Chromium, se o do Playwright não estiver instalado
-for n in $(seq 1 16); do python3 testes/teste-cenas.py . $n; done   # esperado: msgs=0 em todas
+for n in $(seq 1 17); do python3 testes/teste-cenas.py . $n; done   # esperado: msgs=0 em todas
 python3 testes/teste-cenas.py . --fluxo
 ./testes/capturas.sh . /tmp/capturas gate 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 ```
