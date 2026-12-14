@@ -112,10 +112,19 @@ window.Deck = (function () {
     };
     v.onended = finish;
     v.onplaying = () => Music.filmPlay(name, v);
-    // proteção: se não houver progresso, segue sem o filme
-    guard = setTimeout(() => { if (v.currentTime < .05 && !S.paused) finish(); }, 5000);
+    // proteção: sem arquivo ou sem rede, segue sem o filme; conexão lenta ganha tempo para carregar
+    guard = setTimeout(() => { if (v.currentTime < .05 && !S.paused) finish(); }, 15000);
     if (S.paused) return;
     v.play().catch(finish);
+  }
+
+  /* Baixa o filme enquanto a tela inicial está aberta, para ele não travar na hora */
+  const cache = [];
+  function preload(name) {
+    const v = document.createElement('video');
+    v.preload = 'auto'; v.muted = true;
+    v.src = `assets/video/${name}.${v.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4'}`;
+    cache.push(v);
   }
 
   /* ---------- cartela de capítulo ---------- */
@@ -419,8 +428,10 @@ window.Deck = (function () {
     });
 
     const begin = m => () => { start(m, 0); try { fullscreen(); } catch (e) { /* opcional */ } };
-    $('start-narr').onclick = begin('auto');
-    $('start-free').onclick = begin('manual');
+    // Apresentar: o apresentador avança. Rodar sozinha: a apresentação segue no próprio ritmo.
+    $('start-narr').onclick = begin('manual');
+    $('start-free').onclick = begin('auto');
+    preload('abertura');
     $('b-prev').onclick = prev; $('b-next').onclick = () => next();
     $('b-play').onclick = () => togglePause();
     $('b-mode').onclick = () => setMode(S.mode === 'auto' ? 'manual' : 'auto');

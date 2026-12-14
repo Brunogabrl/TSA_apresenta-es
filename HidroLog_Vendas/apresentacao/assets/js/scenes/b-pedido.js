@@ -1,4 +1,4 @@
-/* Cenas 04 a 06: pedidos, o cliente pede e o fechamento. */
+/* Cenas 04 a 07: pedidos, o cliente pede, conhecer o cliente e o fechamento. */
 
 Deck.add({
   n: 4, title: 'Pedidos', icon: Kit.I.carrinho, hold: 8, interactive: true, chapter: ['Capítulo 2', 'O pedido'],
@@ -15,7 +15,7 @@ Deck.add({
           <div class="s4-pm"><button class="qb" data-live data-d="-6">${fa('menos')}</button><span><small>Crespa, Sol Nascente Itapuã</small><b class="s4-q">${D.FIO.itens.cre}</b> pés · <b class="s4-qc">${D.FIO.itens.cre / 12}</b> caixas</span><button class="qb" data-live data-d="6">${fa('mais')}</button></div>
           <p class="s4-av" hidden>${fa('alerta')}Meia caixa. O sistema avisa, quem decide é a equipe.</p></div></div></div></div>`;
     el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Pedidos', 'A grade da semana, <em>com as contas feitas.</em>')}</div>${beats(['Uma linha por loja', 'Caixas e cargas somam sozinhas', 'Ajuste e o sistema avisa'])}</div>
-      <div class="fitbox">${fitWrap(1790, 850, app({ aba: 'Pedidos', titulo: 'Vendas', sub: 'Terça, 01/12/2026', acoes: `<span class="btn">${fa('copiar')}Repetir semana passada</span><span class="btn pri">${fa('mais')}Novo pedido</span>` }, main), 1)}</div></div>`;
+      <div class="fitbox">${fitWrap(1790, 850, app({ aba: 'Pedidos', titulo: 'Vendas', sub: 'Terça, 01/12/2026', acoes: `<span class="btn">${fa('tendencia')}Preencher com a sugestão</span><span class="btn pri">${fa('mais')}Novo pedido</span>` }, main), 1)}</div></div>`;
   },
   anim(tl, el) {
     const K = Kit, { q, qa, step, rise, num } = K, c = K.cursor(el);
@@ -56,7 +56,7 @@ Deck.add({
   mount(el) {
     const K = Kit, { fa, wa, head, beats, phone, phTop, waHead, bubble, num } = K, fio = D.ped(D.FIO.loja);
     const it = Object.entries(D.FIO.itens).slice(0, 6).map(([k, v]) => `<div class="ph-i" data-i="${k}"><span class="gr"><b>${D.prod(k).nome}</b><small>${D.prod(k).div} pés por caixa</small></span><span class="s5-st"><button class="qb">${fa('menos')}</button><b>${v / D.prod(k).div}</b><button class="qb">${fa('mais')}</button></span></div>`).join('');
-    const portal = phone(`${phTop()}<div class="ph-h"><small>Portal do cliente</small><b>${D.FIO.loja}</b><span>Entrega na terça, 01/12</span></div><div class="ph-l">${it}</div>
+    const portal = phone(`${phTop()}<div class="ph-h"><small>Portal do cliente</small><b>${D.FIO.loja}</b><span>Entrega na terça, 01/12</span><em class="s5-sg">${fa('tendencia')}Já vem com a sugestão da fazenda</em></div><div class="ph-l">${it}</div>
       <div class="ph-f"><span class="btn pri s5-env">${fa('enviar')}Enviar pedido</span></div>`, 's5-p1');
     const zap = phone(`${waHead('Fazenda, pedidos', 'Conta comercial verificada')}<div class="wa-b">
       ${bubble({ de: 'out', txt: D.WA.pedido, hora: '17:42', botao: 'Ver pedido' })}
@@ -85,7 +85,62 @@ Deck.add({
 });
 
 Deck.add({
-  n: 6, title: 'Fechamento', icon: Kit.I.balanca, hold: 9, interactive: true,
+  n: 6, title: 'Conhecer o cliente', icon: Kit.I.pessoas, hold: 10, interactive: true,
+  mount(el) {
+    const K = Kit, { fa, app, head, beats, fitWrap, num, brl } = K, C = D.CLI, H = D.HIST, R = D.REDES.sol;
+    const linha = x => `<tr data-i="${x.id}" data-s="${x.sug || x.max}" class="${x.sug ? '' : 'fora'} ${x.parou ? 'parou' : ''}"><td><b>${D.prod(x.id).nome}</b></td>
+      <td><span class="cli-sp">${x.v.map(v => `<i class="${v ? '' : 'z'}" style="height:${v ? Math.max(12, v / x.max * 100) : 8}%"></i>`).join('')}</span></td>
+      <td class="n">${x.parou ? `<span class="cli-pa">parou há ${x.parou} semanas</span>` : x.min === x.max ? x.min : x.min + ' a ' + x.max}</td>
+      <td class="n cli-sg"><b>${x.sug || '·'}</b></td></tr>`;
+    const perfil = [['cal', 'Entrega', 'terças, carga verde'], ['relogio', 'Costuma pedir', 'segunda, 17h a 18h'], ['carrinho', 'Pedido típico', `${num(C.pes)} pés`], ['dinheiro', 'Valor típico', brl(C.valor)]];
+    const nome = id => D.prod(id).nome, op = C.nunca, pa = C.parado;
+    const al = [['alerta', 'amb', `${nome(pa.id)} parou de vir`, `Pedia ${pa.max} pés toda terça e está há ${pa.parou} semanas sem pedir. Vale uma ligação.`],
+      ['estrela', 'opo', `${nome(op.id)}: oportunidade`, `${op.n === C.irmas ? `As outras ${C.irmas} lojas` : `${op.n} das outras ${C.irmas} lojas`} da ${R.nome} compram ${nome(op.id).toLowerCase()}. A Itapuã nunca pediu.`]];
+    const main = `<div class="cli-g"><div class="card cli-l"><h4>${fa('loja')}${C.loja} <small>${R.nome} · prazo de ${R.prazo} dias</small></h4><div class="cb">
+        <div class="cli-pf">${perfil.map(p => `<div>${fa(p[0])}<span><small>${p[1]}</small><b>${p[2]}</b></span></div>`).join('')}</div>
+        <h5>${fa('lista')}O que costuma pedir <small>últimas 6 terças, de ${H.semanas[0]} a ${H.semanas[5]}</small></h5>
+        <table class="tbl cli-tb"><thead><tr><th>Produto</th><th>As 6 terças</th><th class="n">Faixa (pés)</th><th class="n">Sugestão</th></tr></thead><tbody>${C.L.map(linha).join('')}</tbody></table></div></div>
+      <div class="card cli-r"><h4>${fa('tendencia')}Sugestão para terça, ${C.para} <small>mediana de cada produto</small></h4><div class="cb">
+        <div class="cli-tt"><span><b class="cli-p">${num(C.pes)}</b><small>pés</small></span><span><b class="cli-c">${num(C.cx)}</b><small>caixas</small></span><span><b class="cli-v">${brl(C.valor)}</b><small>valor estimado</small></span></div>
+        <div class="cli-al">${al.map(a => `<div class="cli-a ${a[1]}">${fa(a[0])}<span><b>${a[2]}</b>${a[3]}</span></div>`).join('')}</div>
+        <div class="cli-ac"><span class="btn">${fa('lista')}Ajustar</span><span class="btn pri cli-env">${fa('aprova')}Mandar para aprovação</span></div>
+        <p class="cli-ob">${fa('info')}Sugestão não é pedido. Passa pela aprovação da equipe e só vira pedido quando a loja confirma. Conta simples, sem inteligência artificial.</p></div></div></div>${K.feito()}`;
+    el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Conhecer o cliente', 'Cada loja tem um jeito <em>de pedir.</em>')}</div>${beats(['O histórico de cada loja', 'A sugestão do próximo pedido', 'Alerta e oportunidade'])}</div>
+      <div class="fitbox">${fitWrap(1790, 860, app({ aba: 'Clientes', titulo: 'Vendas', sub: 'Clientes · ' + C.loja, user: D.P.com }, main), 1)}</div></div>`;
+  },
+  anim(tl, el) {
+    const K = Kit, { q, qa, step, rise, num, brl } = K, c = K.cursor(el);
+    const tot = () => {
+      const on = qa(el, '.cli-tb tbody tr').filter(r => !r.classList.contains('fora'));
+      const pes = D.sum(on.map(r => +r.dataset.s)), cx = D.sum(on.map(r => +r.dataset.s / D.prod(r.dataset.i).div));
+      q(el, '.cli-p').textContent = num(pes); q(el, '.cli-c').textContent = K.dec(cx, cx % 1 ? 1 : 0);
+      q(el, '.cli-v').textContent = brl(D.sum(on.map(r => +r.dataset.s * D.prod(r.dataset.i).preco)));
+    };
+    K.railIn(tl, el, .1);
+    step(tl, el, 0, .3);
+    rise(tl, qa(el, '.cli-pf > div'), .8, { st: .1 });
+    rise(tl, qa(el, '.cli-tb tbody tr'), 1.2, { st: .07, y: 6 });
+    tl.fromTo(qa(el, '.cli-sp i'), { scaleY: 0 }, { scaleY: 1, transformOrigin: '50% 100%', duration: .4, stagger: .01, ease: 'power2.out' }, 1.4);
+    step(tl, el, 1, 3.4);
+    rise(tl, q(el, '.cli-r'), 3.5);
+    rise(tl, qa(el, '.cli-tt span'), 3.8, { st: .15 });
+    K.cls(tl, qa(el, '.cli-sg'), 'hl', 4);
+    step(tl, el, 2, 5.6);
+    rise(tl, qa(el, '.cli-a'), 5.7, { st: .4 });
+    K.cls(tl, q(el, '.cli-tb tr.parou'), 'pulsa', 5.8);
+    rise(tl, q(el, '.cli-ac'), 6.5);
+    c.show(tl, 6.9, 1250, 760);
+    c.go(tl, '.cli-env', 7, .6);
+    K.feitoIn(tl, el, 7.7, 'Foi para a lista de aprovação', 'A equipe confere antes de sair para a loja');
+    c.hide(tl, 8);
+    rise(tl, q(el, '.cli-ob'), 8.6);
+    tl.to({}, { duration: .1 }, 9.6);
+    K.live(tl, el, '.cli-tb tbody tr', e => { e.classList.toggle('fora'); q(e, '.cli-sg b').textContent = e.classList.contains('fora') ? '·' : e.dataset.s; tot(); });
+  }
+});
+
+Deck.add({
+  n: 7, title: 'Fechamento', icon: Kit.I.balanca, hold: 9, interactive: true,
   mount(el) {
     const K = Kit, { fa, app, head, beats, fitWrap, num, tag } = K;
     const rows = D.FECH.map(f => `<tr data-f="${f.id}" class="${f.falta ? 'falta' : ''}"><td><b>${f.nome}</b></td><td class="n">${num(f.pedido)}</td><td class="n">${num(f.disp)}</td><td class="n ${f.falta ? 'low' : ''}">${f.falta ? '−' + num(f.falta) : '0'}</td><td>${tag(f.falta ? 'Falta' : 'Atende')}</td></tr>`).join('');

@@ -1,7 +1,7 @@
 /* Cenas 07 e 08: cargas e separação, entrega. */
 
 Deck.add({
-  n: 7, title: 'Cargas e separação', icon: Kit.I.caminhao, hold: 9, interactive: true, chapter: ['Capítulo 3', 'A expedição'],
+  n: 8, title: 'Cargas e separação', icon: Kit.I.caminhao, hold: 9, interactive: true, chapter: ['Capítulo 3', 'A expedição'],
   mount(el) {
     const K = Kit, { fa, app, head, beats, fitWrap, phone, phTop, num } = K;
     const card = p => `<div class="s7-lj ${p.nome === D.FIO.loja ? 'fio' : ''}" data-p="${p.id}" data-cx="${p.cx}"><span><b>${p.nome}</b><small>${num(p.pes)} pés</small></span><em>${num(p.cx)} cx</em></div>`;
@@ -47,7 +47,7 @@ Deck.add({
 });
 
 Deck.add({
-  n: 8, title: 'Entrega', icon: Kit.I.loja, hold: 10,
+  n: 9, title: 'Entrega', icon: Kit.I.loja, hold: 10,
   mount(el) {
     const K = Kit, { fa, head, beats, phone, num, brl } = K, N = D.NUM, R = D.FIO.recusa;
     const ent = phone(`${phTop2()}<div class="ph-h"><small>Entrega · parada 1</small><b>${D.FIO.loja}</b><span>Chegada ${D.FIO.entrega}</span></div><div class="ph-l">

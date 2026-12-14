@@ -1,7 +1,7 @@
 /* Cenas 11 a 14: produção e venda juntas, gestão, a jornada completa e o encerramento. */
 
 Deck.add({
-  n: 11, title: 'Produção e venda juntas', icon: Kit.I.muda, hold: 10, interactive: true, chapter: ['Capítulo 5', 'Um sistema só'],
+  n: 13, title: 'Produção e venda juntas', icon: Kit.I.muda, hold: 10, interactive: true, chapter: ['Capítulo 6', 'Um sistema só'],
   mount(el) {
     const K = Kit, { fa, app, head, beats, fitWrap, num } = K, L = D.LOTE, P = D.PREV;
     const et = [['semente', 'Semeio', L.semeio, `${L.mudas} mudas`], ['muda', 'Berçário', L.berc, L.estufa], ['tesoura', 'Colheita', L.colheita, `${L.colhidos} pés`]];
@@ -13,11 +13,17 @@ Deck.add({
         <div class="s11-et">${et.map(e => `<div class="s11-e">${fa(e[0])}<b>${e[1]}</b><small>${e[2]}</small><em>${e[3]}</em></div>`).join('<i class="s11-ar"></i>')}</div>
         <h5>${fa('caminhao')}Para onde foi</h5><div class="s11-ds">${dest}<div class="s11-d sb"><span>${fa('caixa')}Ainda sem destino</span><b>${sobra} pés</b></div></div>
         <div class="s11-kp">${kp.map(k => `<div class="s11-k">${fa(k[0])}<span><small>${k[1]}</small><b>${k[2]}</b><em>${k[3]}</em></span></div>`).join('')}</div></div></div>
-      <div class="card s11-p"><h4>${fa('tendencia')}Sugestão de pedido <small>Crespa · ${D.FIO.loja} · terças</small></h4><div class="cb">
-        <div class="s11-ch">${K.columns({ w: 760, h: 300, labels: P.semanas, vals: P.vals, hl: 7, top: v => v, fmt: num, tip: v => v + ' pés' })}</div>
-        <div class="s11-sg"><span><small>Sugestão para a próxima terça</small><b>${P.sug} pés</b><em>faixa normal ${P.min} a ${P.max}</em></span><span class="s11-cm">${fa('calc')}Mediana das últimas 6 terças. Conta simples, que a equipe confere. Sem inteligência artificial.</span></div>
-        <p class="s11-ob">${fa('info')}Sugestão não é pedido. Só vira pedido quando a loja confirma.</p></div></div></div>`;
-    el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Produção e venda juntas', 'Da semente à loja, <em>no mesmo cadastro.</em>')}</div>${beats(['O lote conta a história', 'Para onde foi cada pé', 'O histórico sugere o próximo pedido'])}</div>
+      ${(() => {
+        const PL = D.PLANO, mx = Math.max(PL.venda, ...PL.colheita) * 1.08, pc = v => (v / mx * 100).toFixed(1) + '%';
+        const rows = PL.semanas.map((w, i) => { const c = PL.colheita[i], d = c - PL.venda; return `<div class="pl-r ${d < 0 ? 'falta' : ''}"><span class="pl-w">${w}</span><span class="pl-t"><i style="width:${pc(c)}"></i><u style="left:${pc(PL.venda)}"></u></span><b>${num(c)}</b><em>${d < 0 ? 'faltam ' + num(-d) : 'sobram ' + num(d)}</em></div>`; }).join('');
+        const f = PL.colheita.map((c, i) => [c - PL.venda, i]).find(x => x[0] < 0);
+        return `<div class="card s11-p"><h4>${fa('tendencia')}Venda prevista x colheita prevista <small>crespa, próximas 6 terças</small></h4><div class="cb">
+        <div class="pl-lg"><span><i class="c"></i>Colheita prevista dos lotes</span><span><i class="v"></i>Venda prevista: ${num(PL.venda)} pés por terça, soma das sugestões</span></div>
+        <div class="pl">${rows}</div>
+        <div class="s11-sg"><span><small>Primeira falta</small><b>${PL.semanas[f[1]]}</b><em>faltam ${num(-f[0])} pés de crespa</em></span><span class="s11-cm">${fa('calc')}A falta aparece semanas antes. Dá para combinar com as lojas, remanejar entre cargas ou ajustar o próximo semeio.</span></div>
+        <p class="s11-ob">${fa('info')}Previsão não é pedido. Serve para planejar, e cada número mostra de onde veio.</p></div></div></div>`;
+      })()}`;
+    el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Produção e venda juntas', 'Da semente à loja, <em>no mesmo cadastro.</em>')}</div>${beats(['O lote conta a história', 'Para onde foi cada pé', 'A venda prevista orienta o plantio'])}</div>
       <div class="fitbox">${fitWrap(1790, 860, app({ active: 'hist', titulo: 'Rastreio e previsão', icone: 'elo', sub: 'Histórico do lote e das vendas' }, main), 1)}</div></div>`;
   },
   anim(tl, el) {
@@ -31,20 +37,20 @@ Deck.add({
     rise(tl, qa(el, '.s11-k'), 4.1, { st: .15 });
     step(tl, el, 2, 5);
     rise(tl, q(el, '.s11-p'), 5.1);
-    K.grow(tl, qa(el, '.s11-ch .bar'), 5.5);
-    rise(tl, qa(el, '.s11-ch .vt'), 6, { st: .08, y: 6 });
+    rise(tl, q(el, '.pl-lg'), 5.4);
+    tl.fromTo(qa(el, '.pl-t i'), { scaleX: 0 }, { scaleX: 1, transformOrigin: '0 50%', duration: .7, stagger: .1, ease: 'power3.out' }, 5.5);
+    rise(tl, qa(el, '.pl-t u'), 6.2, { st: .05, y: -6 });
+    rise(tl, qa(el, '.pl-r b, .pl-r em'), 6.3, { st: .04, y: 4 });
+    K.cls(tl, qa(el, '.pl-r.falta'), 'hl', 6.8);
     rise(tl, q(el, '.s11-sg'), 7);
     rise(tl, q(el, '.s11-ob'), 8);
     tl.to({}, { duration: .1 }, 9.4);
-    K.live(tl, el, '.s11-ch .hit', (e, i, ev) => {
-      qa(el, '.s11-ch .bar').forEach((b, n) => b.classList.toggle('hl', n === i));
-      qa(el, '.s11-ch .ax').forEach((a, n) => a.classList.toggle('hl', n === i + 3));
-    });
+    K.live(tl, el, '.pl-r', e => qa(el, '.pl-r').forEach(r => r.classList.toggle('sel', r === e)));
   }
 });
 
 Deck.add({
-  n: 12, title: 'Gestão', icon: Kit.I.painel, hold: 9, interactive: true,
+  n: 14, title: 'Gestão', icon: Kit.I.painel, hold: 9, interactive: true,
   mount(el) {
     const K = Kit, { fa, app, head, beats, fitWrap, brl, pct, dec } = K, P = D.PAINEL;
     this.per = n => {
@@ -91,12 +97,12 @@ Deck.add({
 });
 
 Deck.add({
-  n: 13, title: 'A jornada completa', icon: Kit.I.rota, hold: 11,
+  n: 15, title: 'A jornada completa', icon: Kit.I.rota, hold: 11,
   mount(el) {
     const K = Kit, { fa, head, beats, brl } = K, N = D.NUM;
     const J = [
-      ['Segunda', '17:42', 'carrinho', 'Pedido no portal', `${N.pedido} pés, 15 caixas`],
-      ['Segunda', '17:43', 'enviar', 'Confirmação no WhatsApp', 'mensagem de modelo aprovada'],
+      ['Terça, 24/11', '09:41', 'aprova', 'Sugestão aprovada e enviada', `${D.CLI.pes} pés, pela mediana das terças`],
+      ['Segunda', '17:42', 'carrinho', 'A loja confirma no portal', `${N.pedido} pés, 15 caixas`],
       ['Segunda', '20:10', 'balanca', 'Fechamento', `colheita lançada, corte de ${D.FIO.corte.pes} pés de trio`],
       ['Terça', '04:50', 'caixa', 'Separação', 'conferida no celular'],
       ['Terça', '05:30', 'caminhao', 'Carga verde sai', `${D.CARGAS[0].resp}, parada 1`],
@@ -122,7 +128,7 @@ Deck.add({
 });
 
 Deck.add({
-  n: 14, title: 'Encerramento', icon: Kit.I.aperto, film: 'encerramento', hold: 12, dark: true, noBrand: true,
+  n: 16, title: 'Encerramento', icon: Kit.I.aperto, film: 'encerramento', hold: 12, dark: true, noBrand: true,
   mount(el) {
     const { fa, marca } = Kit;
     const ps = [['Validar o fluxo com a equipe', 'Responder as dúvidas abertas sobre pedidos, cortes e modalidades.'], ['Definir a regra fiscal', 'Com o contador: qual documento sai em cada caso.'],

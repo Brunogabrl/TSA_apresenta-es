@@ -24,12 +24,12 @@ Deck.add({
   n: 1, title: 'Abertura', icon: Kit.I.folha, film: 'abertura', hold: 7, noBrand: true,
   mount(el) {
     const { fa, marca } = Kit;
-    const mods = [['carrinho', 'Pedidos'], ['balanca', 'Fechamento'], ['caminhao', 'Cargas'], ['loja', 'Entregas'], ['fatura', 'Faturamento'], ['dinheiro', 'A receber']];
+    const mods = [['tendencia', 'Previsão'], ['aprova', 'Aprovações'], ['carrinho', 'Pedidos'], ['balanca', 'Fechamento'], ['caminhao', 'Cargas'], ['loja', 'Entregas'], ['fatura', 'Faturamento'], ['dinheiro', 'A receber']];
     el.innerHTML = `<img class="s1-img" src="assets/video/abertura-poster.jpg" alt=""><div class="s1-w"><div class="s1-l">
         <div class="s1-mk">${marca()}</div>
         <div class="kicker">Proposta para a Nature Hidroponia</div>
-        <h1 class="s1-h">Do pedido da loja ao dinheiro na conta, <em>dentro do HidroLog.</em></h1>
-        <p class="sub">O HidroLog já cuida das estufas. Agora ele também recebe os pedidos, monta as cargas, confirma as entregas e cobra.</p>
+        <h1 class="s1-h">Conhecer cada loja. <em>Prever cada pedido.</em></h1>
+        <p class="sub">O HidroLog já cuida das estufas. Agora ele mostra o que cada loja costuma pedir, sugere o próximo pedido e cuida da carga, da entrega e da cobrança. Nada vai para o cliente sem o OK da equipe.</p>
         <div class="s1-mods">${mods.map(m => `<span>${fa(m[0])}${m[1]}</span>`).join('')}</div>
         <div class="s1-tsa"><span>Desenvolvido por</span><img src="assets/img/tsa-logo-preta.png" alt="TSA, Tavares Sistemas e Automação"></div></div>
       ${[[1292, 304, 'tesoura', 'Colheita', 'lançada no HidroLog'], [1576, 630, 'caminhao', 'Carga', 'separada no celular'], [1088, 849, 'loja', 'Entrega', 'canhoto e recusa']]
@@ -86,8 +86,8 @@ Deck.add({
   n: 3, title: 'A proposta', icon: Kit.I.elo, hold: 10,
   mount(el) {
     const { fa, head, beats, brl0 } = Kit, N = D.NUM;
-    const abas = [['painel', 'Hoje', 'o dia num painel'], ['carrinho', 'Pedidos', 'grade por loja'], ['balanca', 'Fechamento', 'pedido x colheita'], ['caminhao', 'Cargas', 'separação e romaneio'],
-      ['loja', 'Entregas', 'canhoto e recusa'], ['fatura', 'Faturamento', 'fatura e NF-e'], ['dinheiro', 'A receber', 'títulos e baixa'], ['pessoas', 'Clientes', 'redes, lojas e preços']];
+    const abas = [['painel', 'Hoje', 'o dia num painel'], ['aprova', 'Aprovações', 'o que espera um OK'], ['carrinho', 'Pedidos', 'grade e previsão'], ['balanca', 'Fechamento', 'pedido x colheita'], ['caminhao', 'Cargas', 'separação e romaneio'],
+      ['loja', 'Entregas', 'canhoto e recusa'], ['fatura', 'Faturamento', 'fatura e NF-e'], ['dinheiro', 'A receber', 'títulos e baixa'], ['pessoas', 'Clientes', 'o jeito de cada loja']];
     const fio = [['carrinho', 'Pedido', `${N.pedido} pés`, 'segunda, 17:42'], ['balanca', 'Fechamento', `${N.atendido} pés`, `corte de ${D.FIO.corte.pes} pés de trio`], ['caminhao', 'Carga verde', 'parada 1', 'terça, 05:30'],
       ['loja', 'Entrega', `${N.entregue} pés`, '24 recusados'], ['fatura', 'Fatura', brl0(N.fatura), 'NF-e pela regra'], ['dinheiro', 'Recebido', '22/12', 'baixa do título']];
     el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('A proposta', 'Um item novo no menu. <em>O mesmo HidroLog.</em>')}</div>${beats(['Vendas no menu', 'O pedido percorre o sistema', 'Mesma equipe, mesmo login'])}</div>

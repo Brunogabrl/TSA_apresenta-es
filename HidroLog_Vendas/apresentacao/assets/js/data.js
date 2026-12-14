@@ -128,6 +128,41 @@ window.D = (function () {
   const med = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   PREV.base = PREV.vals.slice(-6); PREV.sug = med(PREV.base); PREV.min = Math.min(...PREV.base); PREV.max = Math.max(...PREV.base);
 
+  /* O jeito de pedir da Sol Nascente Itapuã: as últimas 6 terças, por produto (ilustrativo).
+     A sugestão é a mediana de cada produto; produto que parou de vir sai da sugestão e vira alerta. */
+  const HIST = {
+    semanas: PREV.semanas.slice(-6),
+    itens: { cre: PREV.vals.slice(-6), ame: [20, 20, 30, 20, 20, 20], ruc: [30, 30, 30, 45, 30, 30], mim: [16, 16, 8, 16, 16, 16],
+      tri: [24, 24, 24, 24, 36, 24], coe: [30, 15, 30, 30, 30, 30], ceb: [30, 30, 30, 30, 30, 30], hor: [20, 20, 10, 20, 20, 20], rox: [16, 16, 16, 0, 0, 0] }
+  };
+  const parou = v => { let n = 0; for (let i = v.length - 1; i >= 0 && !v[i]; i--) n++; return n; };
+  const CLI = (() => {
+    const L = Object.entries(HIST.itens).map(([id, v]) => ({ id, v, sug: parou(v) ? 0 : med(v), min: Math.min(...v.filter(Boolean)), max: Math.max(...v), parou: parou(v) }));
+    const sug = L.filter(x => x.sug), pes = sum(sug.map(x => x.sug)), cx = sum(sug.map(x => x.sug / prod(x.id).div));
+    const valor = r2(sum(sug.map(x => x.sug * prod(x.id).preco)));
+    const irmas = PEDIDOS.filter(p => p.rede === 'sol' && p.nome !== FIO.loja);
+    const nunca = PROD.filter(p => !HIST.itens[p.id]).map(p => ({ id: p.id, n: irmas.filter(x => x.itens[p.id]).length })).sort((a, b) => b.n - a.n)[0];
+    return { loja: FIO.loja, para: '08/12', L, pes, cx, valor, irmas: irmas.length, nunca, parado: L.find(x => x.parou) };
+  })();
+
+  /* Lista de aprovação: o que o sistema preparou e espera um OK da equipe (ilustrativo) */
+  const fatSol = TITULOS.filter(t => t.rede === 'sol' && t.sit === 'A vencer');
+  const vencidos = TITULOS.filter(t => t.sit === 'Vencido');
+  const APROV = [
+    { id: 'sug', icone: 'tendencia', tipo: 'Sugestão de pedido', quem: FIO.loja, txt: `${CLI.pes} pés em ${CLI.cx} caixas para terça, ${CLI.para}, pela mediana das últimas 6 terças.`, ok: 'Aprovar e enviar',
+      msg: `*Sugestão de pedido para terça, ${CLI.para}*\nOlá, ${FIO.loja}. Pelo seu histórico, sugerimos ${CLI.pes} pés em ${CLI.cx} caixas: crespa 6 cx, americana 2 cx, trio 2 cx e mais 5 itens.`, botoes: ['Confirmar pedido', 'Ajustar no portal'] },
+    { id: 'fora', icone: 'alerta', tipo: 'Pedido fora do normal', quem: 'Maré Alta Ondina', txt: 'Pediu 30 caixas de rúcula para terça, 08/12. O normal dela é 1 caixa. Pode ter digitado caixas no lugar de pés.', ok: 'Perguntar à loja',
+      msg: '*Confirmação de pedido*\nOlá, Maré Alta Ondina. O pedido de terça, 08/12, veio com 30 caixas de rúcula (900 pés). Está correto?', botoes: ['Sim, está certo', 'Corrigir'] },
+    { id: 'pag', icone: 'fatura', tipo: 'Dados de pagamento', quem: REDES.sol.nome, txt: `Hoje é dia de faturar a rede: ${fatSol.length} faturas, ${'R$ ' + sum(fatSol.map(t => t.valor)).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}, vencimento ${fatSol[0].venc}. Encaminhar ao financeiro da rede?`, ok: 'Aprovar e enviar',
+      msg: `*Faturas de 01/12*\nOlá, financeiro da ${REDES.sol.nome}. Seguem as ${fatSol.length} faturas de hoje, com vencimento em ${fatSol[0].venc}, e os dados para pagamento.`, anexo: ['pdf', 'Faturas de 01/12', fatSol.length + ' arquivos'] },
+    { id: 'venc', icone: 'relogio', tipo: 'Lembrete de vencimento', quem: vencidos.length + ' lojas', txt: `${vencidos.length} faturas vencidas, ${'R$ ' + r2(sum(vencidos.map(t => t.valor))).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}. Um lembrete para cada loja, com o boleto atualizado.`, ok: 'Enviar lembretes',
+      msg: '*Lembrete de pagamento*\nOlá, Alvorada Graça. A fatura F-2411-80 de R$ 412,80 venceu em 24/11. Segue o boleto atualizado.', anexo: ['pdf', 'Boleto F-2411-80', 'R$ 412,80'] }
+  ];
+
+  /* Venda prevista x colheita prevista: crespa, próximas 6 terças (ilustrativo).
+     A venda prevista é a soma das sugestões das lojas; a colheita vem dos lotes em produção. */
+  const PLANO = { semanas: ['08/12', '15/12', '22/12', '29/12', '05/01', '12/01'], venda: totalProd('cre'), colheita: [1080, 980, 820, 1010, 880, 990] };
+
   /* Rastreio do lote: de onde veio a crespa da Itapuã (ilustrativo) */
   const LOTE = { cod: 'L-2026-0412', cultura: 'Crespa', estufa: 'Estufa 12', semeio: '15/10', berc: '29/10', colheita: '30/11', mudas: 480, colhidos: 432,
     destinos: [['Sol Nascente Itapuã', 72], ['Horizonte Camaçari', 84], ['Sol Nascente Pituba', 72], ['Alvorada Barra', 48], ['Maré Alta Ondina', 60], ['Bom Lugar Patamares', 48]] };
@@ -150,8 +185,8 @@ window.D = (function () {
   const STATUS_CLS = {
     'Recebido': 'azul', 'Confirmado': 'verde', 'Na rua': 'azul', 'Pronta': 'verde', 'Separando': 'ambar', 'Entregue': 'verde',
     'Falta': 'vermelho', 'Atende': 'verde', 'A faturar': 'azul', 'Faturado': 'verde', 'A vencer': 'azul', 'Vencido': 'vermelho', 'Pago': 'verde',
-    'Recusa parcial': 'ambar', 'Extra': 'azul', 'Doação': 'cinza', 'Autorizada': 'verde'
+    'Recusa parcial': 'ambar', 'Pendente': 'ambar', 'Enviado': 'verde', 'Respondeu': 'azul', 'Extra': 'azul', 'Doação': 'cinza', 'Autorizada': 'verde'
   };
 
-  return { sum, r2, HOJE, P, PROD, prod, GRADE, REDES, CARGAS, LOJAS, FIO, PEDIDOS, ped, totalProd, TOT, FECH, corteProp, NUM, TITULOS, RECEBER, PREV, LOTE, SEMANAS, PAINEL, WA, STATUS_CLS };
+  return { sum, r2, HOJE, P, PROD, prod, GRADE, REDES, CARGAS, LOJAS, FIO, PEDIDOS, ped, totalProd, TOT, FECH, corteProp, NUM, TITULOS, RECEBER, PREV, HIST, CLI, APROV, PLANO, LOTE, SEMANAS, PAINEL, WA, STATUS_CLS };
 })();

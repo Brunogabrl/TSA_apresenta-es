@@ -23,7 +23,7 @@ window.Kit = (function () {
     elo: '', busca: '', wifi: '', calc: '', tabela: '', aperto: '', chave: '', cracha: '', camadas: '',
     olho: '', info: '', regua: '', bandeira: '', colunas: '', mao: '', etiquetas: '', voltar: '',
     assinatura: '', papel: '', caderno: '', fone: '', painel: '', banco: '', tendencia: '', lista: '',
-    estrela: '', trocar: '', cronometro: '', interroga: '', escudo: '', semente: '', planilha: '', grade: ''
+    aprova: '\uf46c', estrela: '', trocar: '', cronometro: '', interroga: '', escudo: '', semente: '', planilha: '', grade: ''
   };
   const fa = (k, c = '') => `<i class="fa ${c}">${I[k] || k}</i>`;
   const wa = (c = '') => `<i class="fab ${c}"></i>`;
@@ -31,7 +31,7 @@ window.Kit = (function () {
   /* ---------- casca do HidroLog ---------- */
   const NAV = [['inicio', 'inicio', 'Início'], ['mapa', 'mapa', 'Mapa'], ['hist', 'hist', 'Histórico'], ['estufa', 'estufa', 'Estufas'],
     ['vendas', 'vendas', 'Vendas'], ['avisos', 'avisos', 'Avisos'], ['estoque', 'estoque', 'Estoque'], ['config', 'config', 'Configurações']];
-  const ABAS = ['Hoje', 'Pedidos', 'Fechamento', 'Cargas', 'Entregas', 'Faturamento', 'A receber', 'Clientes'];
+  const ABAS = ['Hoje', 'Aprovações', 'Pedidos', 'Fechamento', 'Cargas', 'Entregas', 'Faturamento', 'A receber', 'Clientes'];
   const cursorHtml = `<svg class="cursor" viewBox="0 0 26 30"><path d="M3 2l18 15-8.2.8 4.8 9.3-4 2-4.7-9.5L3 25z" fill="#0f2a22" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div class="ripple"></div>`;
   /* o: { active, aba, titulo, icone, sub, acoes, user } */
   function app(o, inner) {

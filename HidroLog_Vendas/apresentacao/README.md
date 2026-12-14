@@ -1,8 +1,9 @@
 # Vendas no HidroLog | Apresentação comercial TSA
 
-Apresentação interativa do módulo **Vendas** do HidroLog: pedidos das lojas, fechamento contra a colheita,
-cargas e separação, entrega com recusa e canhoto, faturamento, contas a receber e o painel do dono, tudo dentro do
-mesmo sistema que já cuida das estufas. Preparada para a Nature Hidroponia.
+Apresentação interativa do módulo **Vendas** do HidroLog: o histórico de cada loja e a sugestão do próximo
+pedido, a lista de aprovações (nada sai para o cliente sem o OK da equipe), pedidos, fechamento contra a colheita,
+cargas e separação, entrega com recusa e canhoto, faturamento, contas a receber, a venda prevista contra a colheita
+prevista e o painel do dono, tudo dentro do mesmo sistema que já cuida das estufas. Preparada para a Nature Hidroponia.
 
 Desenvolvido pela **TSA, Tavares Sistemas e Automação**.
 
@@ -14,12 +15,14 @@ esconde a lista, não protege os arquivos). Pelo mesmo motivo não há preço ne
 ## Como abrir
 
 Pela página central das apresentações (com a senha) ou com dois cliques em `index.html` (Chrome ou Edge, sem
-internet). No dia: monitor ou TV 16:9, e clique em **Iniciar apresentação**.
+internet). No dia: monitor ou TV 16:9, e clique em **Apresentar**.
 
 ## Modos e navegação
 
-- **Iniciar apresentação (automático):** segue as cenas sozinho, com trilha em volume baixo. `A` desliga o avanço.
-- **Navegação manual:** cada etapa roda e espera o apresentador.
+- **Apresentar (manual, o padrão):** cada etapa roda e espera o apresentador. Só avança com `→`, clique ou o
+  passador; nunca troca de cena sozinho enquanto alguém fala.
+- **Rodar sozinha (automático):** segue as cenas no próprio ritmo, com trilha em volume baixo. Serve para deixar
+  rodando numa TV. `A` desliga o avanço.
 - O indicador no canto inferior direito mostra as etapas e avisa **Tela interativa** quando a tela já responde ao
   clique. Link direto para uma cena: `index.html#7`.
 
@@ -36,9 +39,11 @@ internet). No dia: monitor ou TV 16:9, e clique em **Iniciar apresentação**.
 
 ## O fio condutor
 
-O pedido da loja **Sol Nascente Itapuã** para terça, 01/12/2026: lançado no portal na segunda às 17:42
+O pedido da loja **Sol Nascente Itapuã** para terça, 01/12/2026: sugerido pela fazenda e aprovado na terça
+anterior (a mediana das últimas terças), confirmado no portal na segunda às 17:42
 (242 pés, 15 caixas), cortado em 2 pés de trio no fechamento (240), entregue com 24 pés de crespa recusados por
-avaria (216), faturado em R$ 477,40 e pago em 22/12. As cenas 03, 05 a 10 e 13 contam esse mesmo pedido, e os
+avaria (216), faturado em R$ 477,40 e pago em 22/12. As cenas 03, 05, 07 a 11 e 15 contam esse mesmo pedido; a 06 e a 12 mostram a
+sugestão da semana seguinte (terça, 08/12) saindo da mesma loja, e os
 números saem todos de `assets/js/data.js`.
 
 ## Cenas
@@ -50,15 +55,17 @@ números saem todos de `assets/js/data.js`.
 | 03 | A proposta | |
 | 04 | Pedidos (capítulo 2) | botões de mais e menos na crespa |
 | 05 | O cliente pede | |
-| 06 | Fechamento | regra de corte: proporcional, prioridade, manual |
-| 07 | Cargas e separação (capítulo 3) | clicar numa loja muda a carga; itens da separação |
-| 08 | Entrega | |
-| 09 | Faturamento e NF-e (capítulo 4) | selecionar entregas soma o total |
-| 10 | A receber | filtros Todos, Vencidos, A vencer |
-| 11 | Produção e venda juntas (capítulo 5) | clicar numa semana do gráfico |
-| 12 | Gestão | 4 ou 8 semanas |
-| 13 | A jornada completa | |
-| 14 | Encerramento (filme) | |
+| 06 | Conhecer o cliente | clicar num produto inclui ou tira da sugestão |
+| 07 | Fechamento | regra de corte: proporcional, prioridade, manual |
+| 08 | Cargas e separação (capítulo 3) | clicar numa loja muda a carga; itens da separação |
+| 09 | Entrega | |
+| 10 | Faturamento e NF-e (capítulo 4) | selecionar entregas soma o total |
+| 11 | A receber | filtros Todos, Vencidos, A vencer |
+| 12 | Aprovações (capítulo 5) | clicar num item mostra a prévia; aprovar envia |
+| 13 | Produção e venda juntas (capítulo 6) | clicar numa semana da previsão |
+| 14 | Gestão | 4 ou 8 semanas |
+| 15 | A jornada completa | |
+| 16 | Encerramento (filme) | |
 
 ## Filmes
 
@@ -83,7 +90,11 @@ Se a câmera do fim mudar, os marcadores da cena 01 (posições em `a-contexto.j
 - WhatsApp só pela API oficial da Meta, com mensagens de modelo aprovadas.
 - A regra de corte, as modalidades além da venda e a regra fiscal (documento, natureza, CFOP) são decisões da
   fazenda e do contador: a apresentação mostra que o sistema segue a regra, não inventa a regra.
-- A sugestão de pedido é mediana das últimas 6 semanas, sem inteligência artificial, e não vira pedido sozinha.
+- A sugestão de pedido é mediana das últimas 6 semanas, sem inteligência artificial, e não vira pedido sozinha:
+  passa pela lista de aprovações e só vira pedido quando a loja confirma. A venda prevista da cena 13 é a soma
+  dessas sugestões, para planejar, nunca contada como pedido.
+- Nenhuma mensagem sai para o cliente sem o OK de alguém da equipe, e cada OK fica registrado. A fazenda escolhe
+  o que passa pela aprovação e o que sai sozinho.
 - Sem logotipo da Nature.
 
 ## Estrutura
@@ -105,7 +116,7 @@ testes/                    capturas e teste de cenas (Playwright)
 
 ```bash
 # PROVA_CHROME aponta para um Chromium, se o do Playwright não estiver instalado
-for n in $(seq 1 14); do python3 testes/teste-cenas.py . $n; done   # esperado: msgs=0 em todas
+for n in $(seq 1 16); do python3 testes/teste-cenas.py . $n; done   # esperado: msgs=0 em todas
 python3 testes/teste-cenas.py . --fluxo
 ./testes/capturas.sh . /tmp/capturas gate 1 2 3 4 5 6 7 8 9 10 11 12 13 14
 ```
