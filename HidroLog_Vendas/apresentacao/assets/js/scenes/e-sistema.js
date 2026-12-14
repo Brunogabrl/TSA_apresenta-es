@@ -143,7 +143,7 @@ Deck.add({
         'WhatsApp pela API oficial da Meta, no número da fazenda.'],
       ['tendencia', 'Prever', 'O histórico das fases anteriores vira previsão.',
         [['O jeito de cada loja: histórico e alertas', 6], ['Sugestão do próximo pedido, aprovada pela equipe', 6], ['Venda prevista x colheita prevista', 13], ['Rastreio do lote até a loja', 13]],
-        'Começa quando houver uns 3 meses de pedidos registrados.']];
+        'Usa o histórico das planilhas e os pedidos lançados desde a fase 1.']];
     const cena = n => 'cena ' + String(n).padStart(2, '0');
     el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Em fases', 'Uma fase de cada vez. <em>Cada uma já em uso.</em>', 'Começa pelo que a equipe faz toda semana. A previsão vem por último, quando já existe histórico.')}</div>${beats(['Antes, entender a operação', 'Uma fase por vez, já em uso', 'A previsão vem com o histórico'])}</div>
       <div class="fs-w"><div class="fs-0"><span class="fs-0i">${fa('busca')}</span><b>Antes de tudo, a descoberta</b><span>Visita no fechamento e na separação, lista única de lojas e produtos, pés por caixa conferidos e um protótipo aprovado pela equipe.</span></div>
