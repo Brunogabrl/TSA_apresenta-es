@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<script src="assets/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/filme.css"/>
+<style>
+.ok.pg{background:#059669}
+.ok.pg b{background:#fff}
+#capa{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 18% 0,#0f766e 0%,transparent 55%),linear-gradient(150deg,#065f46 0%,#064e3b 55%,#022c22 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 46%,rgba(0,0,0,.82) 52%,transparent 66%);mask-image:linear-gradient(90deg,#000 0%,#000 46%,rgba(0,0,0,.82) 52%,transparent 66%)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+  <canvas id="gl" class="clip" data-start="0" data-duration="10" width="1920" height="1080"></canvas>
+  <div id="tags" class="clip" data-start="0" data-duration="10">
+    <div class="ok" id="e0"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#064e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Entregue</div>
+    <div class="ok" id="e1"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#064e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Entregue</div>
+    <div class="ok" id="e2"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#064e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Entregue</div>
+    <div class="ok" id="e3"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#064e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Entregue</div>
+    <div class="ok pg" id="p0"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Pago</div>
+    <div class="ok pg" id="p1"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Pago</div>
+    <div class="ok pg" id="p2"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Pago</div>
+    <div class="ok pg" id="p3"><b><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Pago</div>
+    <div class="tg" id="rc"><i></i>Recebido<u><b></b></u></div>
+  </div>
+  <div id="c1" class="cap clip" data-start="0" data-duration="10"><i></i>Cada entrega confirmada vira cobrança.</div>
+  <div id="c2" class="cap clip" data-start="0" data-duration="10"><i></i>E o dinheiro volta <em>para a fazenda.</em></div>
+  <div id="c3" class="cap clip" data-start="0" data-duration="10"><i></i>Tudo no mesmo sistema.</div>
+  <div id="capa" class="clip" data-start="0" data-duration="10"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+(function () {
+  const tl = gsap.timeline({ paused: true });
+  const cap = (id, a, b) => {
+    tl.fromTo('#' + id, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: .24, ease: 'power3.out' }, a);
+    tl.fromTo('#' + id + ' i', { scaleX: 0 }, { scaleX: 1, duration: .7, ease: 'expo.out' }, a);
+    tl.to('#' + id, { opacity: 0, filter: 'blur(6px)', duration: .22, ease: 'power2.in' }, b);
+  };
+  cap('c1', .4, 2.9); cap('c2', 3.4, 6.2); cap('c3', 6.7, 8.5);
+  tl.fromTo('#capa', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'power2.inOut' }, 8.5);
+  tl.to({}, { duration: .1 }, 9.9);
+  window.__timelines['main'] = tl;
+})();
+</script>
+<script type="module">
+import { THREE, palco, montar, Caminhao, Tracos, trilha, projetar, clamp01, cubicOut, CORES, LOJAS, ROTAS, HUB, frente } from './assets/fazenda.js';
+
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let render = null;
+
+async function build() {
+  await document.fonts.ready;
+  const P = palco(document.getElementById('gl'));
+  const { scene, camera, pal } = P;
+  const { estufas, ordem } = montar(P);
+
+  const caminhoes = ordem.map((c, i) => {
+    const r = ROTAS[c], L = r.reduce((a, p, k) => k ? a + Math.hypot(p[0] - r[k - 1][0], p[1] - r[k - 1][1]) : 0, 0), v0 = 2.4 + i * .35;
+    return new Caminhao(scene, pal, { cor: CORES[c], rota: r, t0: -20, t1: -10, volta: [v0, v0 + 2.2 + L / 110] });
+  });
+
+  const tr = new Tracos(scene);
+  LOJAS.forEach((l, i) => { const f = frente(l); tr.path([f, [f[0], -56], [HUB[0], -56], HUB], pal.line, { t0: 2.2 + i * .12, speed: 150, w: .9, y: .1 }); });
+
+  const moveCam = trilha([
+    [0, [70, 160, -250], [160, 0, -40], 34],
+    [3.2, [40, 210, -250], [110, 0, -24], 32],
+    [6.2, [60, 150, -210], [60, 0, -24], 31],
+    [10, [86, 95, -133], [40, 0, -6], 30]
+  ]);
+
+  const $ = id => document.getElementById(id);
+  const et = [0, 1, 2, 3].map(i => $('e' + i)), pt = [0, 1, 2, 3].map(i => $('p' + i));
+  const rc = $('rc'), rcb = rc.querySelector('b');
+  const v = new THREE.Vector3();
+  const pos = (e, x, y, dx = 0, dy = 0) => { const X = Math.max(24, Math.min(1896 - e.offsetWidth, x + dx)), Y = Math.max(24, Math.min(1056 - e.offsetHeight, y + dy)); e.style.transform = `translate(${Math.round(X)}px,${Math.round(Y)}px)`; };
+
+  render = t => {
+    estufas.forEach(e => e.update(99)); caminhoes.forEach(c => c.update(t)); tr.update(t);
+    moveCam(camera, t); camera.updateMatrixWorld();
+    for (let i = 0; i < 4; i++) {
+      const sw = 1.7 + i * .25;
+      const a = clamp01((t - .2 - i * .12) / .2) * (1 - clamp01((t - sw) / .15));
+      const b = clamp01((t - sw - .1) / .2) * (1 - clamp01((t - 6.4) / .3));
+      et[i].style.opacity = a; pt[i].style.opacity = b;
+      if (a <= 0 && b <= 0) continue;
+      const f = frente(LOJAS[i * 2]); v.set(f[0], 8, f[1]); const [x, y] = projetar(v, camera);
+      pos(et[i], x, y, -70, -60); pos(pt[i], x, y, -55, -60);
+      pt[i].querySelector('b').style.transform = `scale(${.6 + .4 * cubicOut(clamp01((t - sw - .1) / .35))})`;
+    }
+    {
+      const op = clamp01((t - 4.0) / .25) * (1 - clamp01((t - 8.3) / .3));
+      rc.style.opacity = op;
+      if (op > 0) { v.set(HUB[0], 8, HUB[1] + 4); const [x, y] = projetar(v, camera); pos(rc, x, y, -120, -80); rcb.style.width = 100 * cubicOut(clamp01((t - 4.0) / 2.6)) + '%'; }
+    }
+    P.draw();
+  };
+  window.__proj = (x, y, z) => { v.set(x, y, z); return projetar(v, camera); };
+  render(window.__hfSeekT || 0);
+}
+window.__hf.buildReady.fazenda = build();
+window.addEventListener('hf-seek', e => { window.__hfSeekT = e.detail.time; if (render) render(e.detail.time); });
+</script>
+</body>
+</html>

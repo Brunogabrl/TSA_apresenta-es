@@ -21,21 +21,19 @@ window.Arte = function (cls = '') {
 };
 
 Deck.add({
-  n: 1, title: 'Abertura', icon: Kit.I.folha, hold: 7, noBrand: true,
+  n: 1, title: 'Abertura', icon: Kit.I.folha, film: 'abertura', hold: 7, noBrand: true,
   mount(el) {
     const { fa, marca } = Kit;
     const mods = [['carrinho', 'Pedidos'], ['balanca', 'Fechamento'], ['caminhao', 'Cargas'], ['loja', 'Entregas'], ['fatura', 'Faturamento'], ['dinheiro', 'A receber']];
-    el.innerHTML = `<div class="s1-w"><div class="s1-l">
+    el.innerHTML = `<img class="s1-img" src="assets/video/abertura-poster.jpg" alt=""><div class="s1-w"><div class="s1-l">
         <div class="s1-mk">${marca()}</div>
         <div class="kicker">Proposta para a Nature Hidroponia</div>
         <h1 class="s1-h">Do pedido da loja ao dinheiro na conta, <em>dentro do HidroLog.</em></h1>
         <p class="sub">O HidroLog já cuida das estufas. Agora ele também recebe os pedidos, monta as cargas, confirma as entregas e cobra.</p>
         <div class="s1-mods">${mods.map(m => `<span>${fa(m[0])}${m[1]}</span>`).join('')}</div>
         <div class="s1-tsa"><span>Desenvolvido por</span><img src="assets/img/tsa-logo-preta.png" alt="TSA, Tavares Sistemas e Automação"></div></div>
-      <div class="s1-r">${Arte()}
-        <div class="s1-pin p1">${fa('tesoura')}<span><b>Colheita</b><small>lançada no HidroLog</small></span></div>
-        <div class="s1-pin p2">${fa('caminhao')}<span><b>Carga</b><small>separada no celular</small></span></div>
-        <div class="s1-pin p3">${fa('loja')}<span><b>Entrega</b><small>canhoto e recusa</small></span></div></div></div>`;
+      ${[[1292, 304, 'tesoura', 'Colheita', 'lançada no HidroLog'], [1576, 630, 'caminhao', 'Carga', 'separada no celular'], [1088, 849, 'loja', 'Entrega', 'canhoto e recusa']]
+        .map(p => `<i class="s1-dot" style="left:${p[0]}px;top:${p[1]}px"></i><div class="s1-pin" style="left:${p[0]}px;top:${p[1]}px">${fa(p[2])}<span><b>${p[3]}</b><small>${p[4]}</small></span></div>`).join('')}</div>`;
   },
   anim(tl, el) {
     const K = Kit, { q, qa, step, rise } = K;
@@ -44,8 +42,7 @@ Deck.add({
     tl.fromTo(q(el, '.kicker'), { autoAlpha: 0, x: -14 }, { autoAlpha: 1, x: 0, duration: .5 }, .3);
     K.drift(tl, q(el, '.s1-h'), .4, .02);
     rise(tl, q(el, '.sub'), 1.6);
-    rise(tl, qa(el, '.arte g'), .3, { st: .12, y: 24 });
-    tl.fromTo(q(el, '.ar-rota.on'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut' }, 1.2);
+    tl.fromTo(qa(el, '.s1-dot'), { scale: 0 }, { scale: 1, duration: .4, stagger: .35, ease: 'back.out(2)' }, 1.5);
     rise(tl, qa(el, '.s1-pin'), 1.6, { st: .35 });
     rise(tl, q(el, '.s1-tsa'), 2.4);
     step(tl, el, 1, 3.6);
@@ -97,7 +94,7 @@ Deck.add({
       <div class="s3-nav">${Kit.app({ active: 'vendas' }, '').replace(Kit.cursorHtml, '')}<div class="s3-abas">${abas.map(a => `<div>${fa(a[0])}<b>${a[1]}</b><small>${a[2]}</small></div>`).join('')}</div></div>
       <div class="s3-fio"><div class="s3-col">${fa('muda')}<b>Colheita do HidroLog</b><small>as estufas dizem o que há para vender</small></div>
         <div class="s3-tr">${fio.map((f, i) => `<div class="s3-n">${fa(f[0])}<b>${f[1]}</b><em>${f[2]}</em><small>${f[3]}</small></div>${i < fio.length - 1 ? '<i class="s3-ar"></i>' : ''}`).join('')}</div></div>
-      <div class="s3-cs">${[['chave', 'Mesmo login e mesmo celular', 'Inclusive a fila offline que os registros diários já usam.'], ['cracha', 'Permissões novas', 'Vendas, Expedição e Financeiro, como Estoque e Histórico hoje.'], ['camadas', 'Liberado pelo plano', 'Liga para quem contratar, sem instalar nada.']]
+      <div class="s3-cs">${[['chave', 'Mesmo login e mesmo celular', 'Inclusive a fila offline que os registros diários já usam.'], ['cracha', 'Permissões novas', 'Vendas, Expedição e Financeiro, como Estoque e Histórico hoje.'], ['regua', 'Feito na medida da operação', 'Cargas por cor, pés por caixa e prazo de cada rede.']]
         .map(c => `<div class="s3-c">${fa(c[0])}<span><b>${c[1]}</b>${c[2]}</span></div>`).join('')}</div></div>`;
   },
   anim(tl, el) {

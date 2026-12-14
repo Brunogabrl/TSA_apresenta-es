@@ -45,7 +45,7 @@ números saem todos de `assets/js/data.js`.
 
 | # | Cena | Interação |
 | --- | --- | --- |
-| 01 | Abertura | |
+| 01 | Abertura (filme) | |
 | 02 | O desafio (capítulo 1) | |
 | 03 | A proposta | |
 | 04 | Pedidos (capítulo 2) | botões de mais e menos na crespa |
@@ -58,7 +58,25 @@ números saem todos de `assets/js/data.js`.
 | 11 | Produção e venda juntas (capítulo 5) | clicar numa semana do gráfico |
 | 12 | Gestão | 4 ou 8 semanas |
 | 13 | A jornada completa | |
-| 14 | Encerramento | |
+| 14 | Encerramento (filme) | |
+
+## Filmes
+
+A abertura (15 s) e o encerramento (10 s) são filmes de uma maquete 3D da fazenda: estufas com as bancadas
+crescendo, a colheita virando caixa no galpão, quatro caminhões saindo com as cargas por cor para as lojas e, no
+encerramento, as entregas virando cobrança e o dinheiro voltando para a fazenda. Cada filme toca uma vez, como
+primeira etapa da cena, com a partitura própria; o último quadro é o fundo da cena (`assets/video/*-poster.jpg`),
+então a cena continua de onde o filme parou. Sem o arquivo de vídeo, a cena abre direto.
+
+Produção, em `producao/`:
+
+```bash
+cd producao/audio && python3 gerar_trilha.py && ./finalizar.sh   # trilha, abertura e encerramento (numpy, scipy, ffmpeg)
+cd producao/video && ./render-all.sh                              # HyperFrames: mp4, webm e pôster em assets/video
+```
+
+A maquete fica em `producao/video/shared/fazenda.js` (Three.js) e cada filme em `producao/video/<filme>/index.html`.
+Se a câmera do fim mudar, os marcadores da cena 01 (posições em `a-contexto.js`) precisam ser recalculados.
 
 ## Cuidados de conteúdo
 
@@ -78,7 +96,8 @@ assets/js/kit.js           casca do HidroLog e utilitários de animação
 assets/js/engine.js        motor das apresentações TSA (o mesmo das outras pastas)
 assets/js/scenes/          a-contexto (01 a 03), b-pedido (04 a 06), c-expedicao (07 e 08),
                            d-dinheiro (09 e 10), e-sistema (11 a 14)
-assets/audio/trilha.mp3    trilha original (producao/audio/gerar_trilha.py e finalizar.sh)
+assets/audio/              trilha de fundo e partituras dos filmes, originais (producao/audio)
+assets/video/              filmes de abertura e encerramento, mp4 + webm + pôster (producao/video)
 testes/                    capturas e teste de cenas (Playwright)
 ```
 

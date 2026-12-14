@@ -52,6 +52,7 @@ Deck.add({
     const K = Kit, { fa, head, beats, phone, num, brl } = K, N = D.NUM, R = D.FIO.recusa;
     const ent = phone(`${phTop2()}<div class="ph-h"><small>Entrega · parada 1</small><b>${D.FIO.loja}</b><span>Chegada ${D.FIO.entrega}</span></div><div class="ph-l">
       <div class="ph-i s8-r"><span class="gr"><b>Crespa</b><small>${D.FIO.itens.cre} pés enviados</small></span><span class="s8-rc"><small>Recusou</small><b class="s8-rn">0</b></span></div>
+      <div class="ph-i s8-ou"><span class="gr"><b>Outros ${Object.keys(D.FIO.itens).length - 1} itens</b><small>${N.atendido - D.FIO.itens.cre} pés aceitos, sem recusa</small></span>${fa('check')}</div>
       <div class="ph-i s8-mo"><span class="gr"><small>Motivo</small><b>${R.motivo}</b></span>${fa('dir')}</div>
       <div class="ph-i s8-ft"><span class="s8-foto">${fa('camera')}</span><span class="gr"><b>Foto das caixas</b><small>anexada ao pedido</small></span></div>
       <div class="ph-i s8-as"><span class="gr"><small>Recebido por</small><svg viewBox="0 0 200 40" class="s8-sig"><path d="M6 28c10-18 18-20 20-8s6 12 14-4 10-10 12 2 8 10 18-6 14-8 18 0 10 8 22-2 18-6 30-2 20 4 36-6" pathLength="1"/></svg></span></div></div>
