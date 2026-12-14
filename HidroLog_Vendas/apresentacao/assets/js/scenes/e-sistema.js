@@ -146,7 +146,7 @@ Deck.add({
         'Usa o histórico das planilhas e os pedidos lançados desde a fase 1.']];
     const cena = n => 'cena ' + String(n).padStart(2, '0');
     el.innerHTML = `<div class="lay lay-top"><div class="lt-h"><div>${head('Em fases', 'Uma fase de cada vez. <em>Cada uma já em uso.</em>', 'Começa pelo que a equipe faz toda semana. A previsão vem por último, quando já existe histórico.')}</div>${beats(['Antes, entender a operação', 'Uma fase por vez, já em uso', 'A previsão vem com o histórico'])}</div>
-      <div class="fs-w"><div class="fs-0"><span class="fs-0i">${fa('busca')}</span><b>Antes de tudo, a descoberta</b><span>Visita no fechamento e na separação, lista única de lojas e produtos, pés por caixa conferidos e um protótipo aprovado pela equipe.</span></div>
+      <div class="fs-w"><div class="fs-0"><span class="fs-0i">${fa('busca')}</span><b>A fase 1 começa pela descoberta</b><span>Visita no fechamento e na separação, lista única de lojas e produtos, pés por caixa conferidos e um protótipo aprovado pela equipe.</span></div>
         <div class="fs-g">${F.map((f, i) => `<div class="fs-c"><div class="fs-h"><b>${i + 1}</b><span><small>Fase ${i + 1}</small><strong>${f[1]}</strong></span><span class="fs-hi">${fa(f[0])}</span></div><p>${f[2]}</p>
           <ul>${f[3].map(x => `<li>${fa('check')}<span>${x[0]}<small>${cena(x[1])}</small></span></li>`).join('')}</ul><div class="fs-ft">${fa('info')}<span>${f[4]}</span></div></div>`).join('')}</div>
         <div class="fs-rs"><span>${fa('ok')}<b>Cada fase entra em uso antes da próxima começar.</b> A fazenda pode parar em qualquer fase sem perder o que já usa.</span></div></div></div>`;
