@@ -1,0 +1,79 @@
+/* Fundamentos: a identidade do HidroLog (verde do produto, Inter, fundo cinza com a onda verde do login)
+   no palco das apresentações da TSA. Toda cor em hexadecimal mora neste bloco :root. */
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url(../fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:'FA';src:url(../fonts/fa-solid-900.woff2) format('woff2');font-weight:900;font-display:block}
+@font-face{font-family:'FAB';src:url(../fonts/fa-brands-400.woff2) format('woff2');font-weight:400;font-display:block}
+
+:root{
+  /* Verde do HidroLog */
+  --brand:#047857; --brand-2:#065f46; --brand-3:#064e3b; --brand-v:#059669; --brand-p:#10b981;
+  --brand-l:#6ee7b7; --brand-s:#ecfdf5; --brand-s2:#d1fae5; --brand-s3:#a7f3d0;
+  /* Tinta e cinzas (os do app: templates/base.html e docs/DESIGN.md) */
+  --ink:#0f2a22; --slate:#334155; --muted:#64748b; --muted-2:#94a3b8;
+  --a-dark:#1f2937; --a-text:#374151; --a-light:#6b7280; --a-border:#e5e7eb; --a-bg:#f9fafb;
+  --paper:#ffffff; --bg:#eef3f0; --line:#e2e8e5; --line-2:#cfe0d7; --line-3:#f1f4f2; --dot:#1f6b55;
+  /* Estado: selo do HidroLog (quadrado e texto) */
+  --ok:#16a34a; --ok-t:#166534; --at:#d97706; --at-t:#92400e; --er:#dc2626; --er-t:#991b1b; --in:#4f46e5; --in-t:#3730a3; --ne:#9ca3af; --ne-t:#4b5563;
+  --azul:#3b82f6; --ambar:#f59e0b; --vermelho:#ef4444; --amarelo:#eab308; --violeta:#8b5cf6; --ceu:#0ea5e9;
+  /* WhatsApp: só no canal de mensagens */
+  --wa:#25d366; --wa-out:#d9fdd3; --wa-bg:#efeae2; --wa-t:#111b21; --wa-h:#667781; --wa-link:#0a7cff;
+  --sh-1:0 1px 3px rgba(0,0,0,.1);
+  --sh-2:0 14px 34px -20px rgba(6,78,59,.45);
+  --sh-3:0 40px 80px -38px rgba(6,78,59,.55);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --grid:radial-gradient(circle,rgba(167,243,208,.09) 1.2px,transparent 1.2px) 0 0/40px 40px;
+  --grid-b:radial-gradient(circle,rgba(16,185,129,.09) 1.2px,transparent 1.2px) 0 0/40px 40px;
+  --capa:radial-gradient(ellipse at 18% 0,#0f766e 0%,transparent 55%),linear-gradient(150deg,#065f46 0%,#064e3b 55%,#022c22 100%);
+  --nevoa:linear-gradient(165deg,#f8fafc 0%,#eef4f1 48%,#e2efe8 100%);
+  --onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='rgba(16,185,129,0.09)' d='M0,150 C240,80 480,210 720,160 C960,110 1200,60 1440,120 L1440,300 L0,300Z'/%3E%3Cpath fill='rgba(16,185,129,0.14)' d='M0,210 C260,160 520,250 780,215 C1040,180 1250,170 1440,200 L1440,300 L0,300Z'/%3E%3C/svg%3E");
+  --onda-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 300' preserveAspectRatio='none'%3E%3Cpath fill='rgba(167,243,208,0.06)' d='M0,150 C240,80 480,210 720,160 C960,110 1200,60 1440,120 L1440,300 L0,300Z'/%3E%3Cpath fill='rgba(167,243,208,0.08)' d='M0,210 C260,160 520,250 780,215 C1040,180 1250,170 1440,200 L1440,300 L0,300Z'/%3E%3C/svg%3E");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+.fa{font-family:'FA';font-weight:900;font-style:normal;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
+.fab{font-family:'FAB';font-weight:400;font-style:normal;line-height:1;display:inline-block}
+kbd{font:600 12px var(--font);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:2px 7px;background:#fff;color:var(--slate);margin-left:6px}
+
+#viewport{position:fixed;inset:0;overflow:hidden;background:var(--brand-3)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%;overflow:hidden;background:var(--bg)}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0;overflow:hidden;background:var(--nevoa)}
+.scene::before{content:'';position:absolute;inset:0;background:var(--grid-b);pointer-events:none;-webkit-mask:linear-gradient(180deg,#000 0%,transparent 75%);mask:linear-gradient(180deg,#000 0%,transparent 75%)}
+.scene::after{content:'';position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--onda) center bottom/100% 100% no-repeat;pointer-events:none;z-index:0}
+.scene>*{position:relative;z-index:1}
+.scene.dark{background:var(--capa);color:#fff}
+.scene.dark::before{background:var(--grid);-webkit-mask:none;mask:none}
+.scene.dark::after{background-image:var(--onda-d)}
+
+/* Cabeçalho discreto: número, título e assinatura */
+#brand{position:absolute;left:64px;right:64px;top:30px;height:28px;display:flex;align-items:center;gap:14px;z-index:20;font:700 14px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none;transition:opacity .3s}
+#brand-n{color:var(--brand-v);font-weight:800}
+#brand-n::after{content:'';display:inline-block;width:30px;height:3px;border-radius:2px;background:currentColor;vertical-align:middle;margin-left:14px}
+#brand img{height:26px;width:auto;margin-left:auto}
+#brand .b-light{display:none}
+body.brand-off #brand{opacity:0}
+body.brand-light #brand{color:var(--brand-l)}
+body.brand-light #brand-n{color:#fff}
+body.brand-light #brand .b-dark{display:none}
+body.brand-light #brand .b-light{display:block}
+
+#film{position:absolute;inset:0;z-index:40;background:var(--brand-3)}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#film-hint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(6,78,59,.92);color:#fff;padding:12px 20px;border-radius:8px;font-size:18px;font-weight:600}
+#film-hint[hidden]{display:none}
+
+/* Cartela de capítulo */
+#chapter{position:absolute;inset:0;z-index:30;background:var(--nevoa);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:160px;visibility:hidden}
+#chapter::after{content:'';position:absolute;left:0;right:0;bottom:0;height:300px;background:var(--onda) center bottom/100% 100% no-repeat}
+.ch-num{position:relative;font:800 20px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-v)}
+.ch-rule{position:relative;display:flex;align-items:center;width:420px;margin:26px 0 22px;transform-origin:0 50%}
+.ch-rule i{display:none}
+.ch-rule b{flex:1;height:4px;border-radius:2px;background:var(--brand-p)}
+.ch-title{position:relative;font-size:104px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+
+/* Revelação de letras */
+.ch-w{display:inline-block;white-space:nowrap}
+.ch-l{display:inline-block}

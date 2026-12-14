@@ -1,0 +1,347 @@
+/* Composição de cada cena. Gramática comum primeiro (a mesma das outras apresentações da TSA), depois uma
+   seção por cena. Classes internas com o prefixo da cena (s7-lj): a seção recebe a classe sN. */
+.kicker{display:flex;align-items:center;gap:12px;font:800 15px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--brand-v)}
+.kicker::before{content:'';width:30px;height:3px;border-radius:2px;background:currentColor}
+.dark .kicker{color:var(--brand-l)}.dark .kicker::before{background:#fff}
+h2.t{font-size:52px;line-height:1.06;font-weight:900;letter-spacing:-.025em;margin-top:12px;text-wrap:balance;color:var(--ink)}
+h2.t em,h1 em{font-style:normal;color:var(--brand-v)}
+.dark h2.t{color:#fff}.dark h2.t em,.dark h1 em{color:var(--brand-l)}
+p.sub{font-size:21px;line-height:1.45;color:var(--muted);margin-top:14px}
+.dark p.sub{color:rgba(255,255,255,.75)}
+
+.beats{list-style:none;margin-top:28px;border-left:2px solid var(--line-2)}
+.beats li{position:relative;padding:9px 0 9px 22px;font-size:18.5px;color:var(--muted-2);font-weight:600;transition:color .25s}
+.beats li::before{content:'';position:absolute;left:-2px;top:50%;width:10px;height:2px;background:var(--line-2)}
+.beats li.on{color:var(--ink);font-weight:800}
+.beats li.on::before{left:-7px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--brand-p);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+
+.lay .kicker{display:none}
+.lay{position:absolute;inset:84px 64px 44px;display:flex;flex-direction:column;min-height:0}
+.fitbox{position:relative;flex:1;min-height:0;min-width:0}
+.fit{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.fit-in{width:100%;height:100%}
+.lay-top .lt-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:18px}
+.lay-top h2.t{font-size:46px}
+.lay-top p.sub{font-size:19px;margin-top:8px}
+.lay-top .beats{display:flex;margin:0;border:0;gap:24px;flex:none}
+.lay-top .beats li{padding:0 0 6px;font-size:16px;border-bottom:3px solid transparent}
+.lay-top .beats li::before{display:none}
+.lay-top .beats li.on{border-color:var(--brand-p)}
+.lay-rail{flex-direction:row;gap:44px}
+.rail{width:420px;flex:none;padding-top:22px}
+.rail h2.t{font-size:50px}
+
+/* Estados que as cenas ligam pela linha do tempo */
+.card.hl,.s9-nf.hl{border-color:var(--brand-p)!important;box-shadow:0 0 0 3px rgba(16,185,129,.22),var(--sh-2)!important}
+.tbl td.hl{background:var(--brand-s);color:var(--brand);font-weight:800}
+.tbl tr.pulsa td{animation:pulsa 1.4s ease 2}
+@keyframes pulsa{50%{background:#fef9c3}}
+.cor{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none;background:var(--ne)}
+.cor.verde{background:var(--ok)}.cor.azul{background:var(--azul)}.cor.vermelha{background:var(--vermelho)}.cor.amarela{background:var(--amarelo)}
+
+/* Assinatura: logotipo do HidroLog e o nome do módulo */
+.marca{--mk:40px;display:inline-flex;align-items:center;gap:calc(var(--mk) * .4)}
+.marca img{height:var(--mk);width:auto}
+.marca .mk-b{display:none}
+.marca i{width:2px;height:calc(var(--mk) * .9);background:var(--line-2);border-radius:1px}
+.marca b{font-size:calc(var(--mk) * .66);font-weight:800;letter-spacing:-.01em;color:var(--brand-v)}
+.marca.claro .mk-a{display:none}.marca.claro .mk-b{display:block}
+.marca.claro i{background:rgba(255,255,255,.35)}.marca.claro b{color:var(--brand-l)}
+
+/* Ilustração: estufa, carga e loja */
+.arte{width:100%;height:auto;display:block;overflow:visible}
+.ar-sombra{fill:rgba(6,78,59,.08)}
+.ar-vidro{fill:rgba(209,250,229,.6);stroke:var(--brand-v);stroke-width:3;stroke-linejoin:round}
+.ar-e2 .ar-vidro{fill:rgba(209,250,229,.35);stroke:var(--brand-l)}
+.ar-rib{fill:none;stroke:var(--brand-v);stroke-width:2;opacity:.45}
+.ar-banc rect{fill:var(--muted-2)}
+.ar-pl circle{fill:var(--brand-p)}
+.ar-rota{fill:none;stroke:var(--line-2);stroke-width:6;stroke-linecap:round;stroke-dasharray:2 14}
+.ar-rota.on{stroke:var(--brand-p);stroke-dasharray:1;stroke-dashoffset:1}
+.ar-bau{fill:#fff;stroke:var(--brand);stroke-width:3}
+.ar-cab{fill:var(--brand)}.ar-jan{fill:var(--brand-s2)}
+.ar-roda{fill:var(--a-dark);stroke:#fff;stroke-width:4}
+.ar-cam text{font:800 13px var(--font);fill:var(--brand);letter-spacing:.08em}
+.ar-pred{fill:#fff;stroke:#cbd5e1;stroke-width:3}
+.ar-tol{fill:var(--brand-p)}
+.ar-faixa{fill:none;stroke:#fff;stroke-width:8;opacity:.45}
+.ar-porta{fill:var(--brand-s2);stroke:var(--brand-v);stroke-width:2}
+.ar-vit{fill:var(--brand-s);stroke:var(--muted-2);stroke-width:2}
+.ar-placa{fill:var(--brand-3)}
+.ar-loja text{font:800 16px var(--font);fill:#fff;letter-spacing:.14em}
+.arte.escura .ar-sombra{fill:rgba(0,0,0,.2)}
+.arte.escura .ar-vidro{fill:rgba(110,231,183,.12);stroke:var(--brand-l)}
+.arte.escura .ar-rib{stroke:var(--brand-l)}
+.arte.escura .ar-rota{stroke:rgba(255,255,255,.18)}
+.arte.escura .ar-rota.on{stroke:var(--brand-l)}
+
+/* ---------- Cena 01: abertura ---------- */
+.s1-w{position:absolute;inset:0}
+.s1-l{position:absolute;left:110px;top:150px;width:820px;z-index:2}
+.s1-mk{--mk:50px;margin-bottom:40px}
+.s1-mk .marca{--mk:50px}
+.s1-h{font-size:74px;line-height:1.04;font-weight:900;letter-spacing:-.03em;margin-top:20px;color:var(--ink);text-wrap:balance}
+.s1-l .sub{font-size:23px;max-width:680px;margin-top:26px}
+.s1-mods{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;max-width:720px}
+.s1-mods span{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid var(--line-2);font-size:16px;font-weight:700;color:var(--brand-2)}
+.s1-mods .fa{color:var(--brand-p);font-size:14px}
+.s1-tsa{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--muted);margin-top:56px}
+.s1-tsa img{height:28px;width:auto}
+.s1-r{position:absolute;right:60px;top:200px;width:940px}
+.s1-pin{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 16px;box-shadow:var(--sh-2),0 0 0 1px var(--line);z-index:2}
+.s1-pin>.fa{width:38px;height:38px;border-radius:10px;background:var(--brand-s);color:var(--brand);display:grid;place-items:center;font-size:16px}
+.s1-pin b{display:block;font-size:16px;color:var(--a-dark)}.s1-pin small{font-size:13px;color:var(--a-light)}
+.s1-pin.p1{left:10px;top:40px}.s1-pin.p2{left:330px;top:150px}.s1-pin.p3{right:0;top:110px}
+
+/* ---------- Cena 02: o desafio ---------- */
+.s2-c{position:relative;flex:1;min-width:0}
+.s2-f{position:absolute;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 18px;box-shadow:0 18px 40px -22px rgba(6,78,59,.45);transition:filter .4s}
+.s2-f.apaga{filter:grayscale(.85) opacity(.55)}
+.s2-lb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.s2-lb .fab{color:var(--wa);font-size:15px}
+.s2-pl{left:0;top:10px;width:560px;font-family:ui-monospace,Menlo,monospace}
+.s2-pl table{border-collapse:collapse;width:100%;font-size:13.5px}
+.s2-pl th,.s2-pl td{border:1px solid #d9dee3;padding:5px 8px;text-align:right;color:#1f2937}
+.s2-pl th{background:#eef2f5;font-weight:700}
+.s2-pl td:first-child{text-align:left;font-weight:700}
+.s2-pl td.ref{color:var(--er);font-weight:800}
+.s2-pl td.ref.pisca{background:#fee2e2}
+.s2-wa{left:600px;top:30px;width:360px;background:var(--wa-out);border-color:#c8ebc0;transform:rotate(1.5deg)}
+.s2-wa p{font-size:17px;line-height:1.45;color:var(--wa-t)}
+.s2-wa small{display:block;margin-top:8px;font-size:12.5px;color:var(--wa-h)}
+.s2-cad{left:1000px;top:0;width:320px;background:repeating-linear-gradient(#fff 0 30px,#e8eef3 30px 31px);border-left:3px solid #e7a39a;transform:rotate(-1.5deg)}
+.s2-cad ul{list-style:none}
+.s2-cad li{font-size:18px;font-style:italic;color:#3c4a63;line-height:31px}
+.s2-cad s{color:var(--er)}
+.s2-can{left:640px;top:230px;width:330px;background:#fffbeb;border-color:#fde68a;transform:rotate(-1deg)}
+.s2-can p{font-size:16px;line-height:1.5;color:#5e4a12}
+.s2-ass{display:block;margin-top:10px;font-size:20px;font-style:italic;color:#1e3a8a;font-family:Georgia,serif}
+.s2-q{position:absolute;left:0;right:0;top:440px;background:var(--brand-3);color:#fff;border-radius:8px;padding:24px 30px}
+.s2-q small{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-l)}
+.s2-q b{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:6px;line-height:1.2}
+.s2-rs{position:absolute;left:0;right:0;top:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s2-r{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:10px;padding:16px 18px;box-shadow:var(--sh-2),0 0 0 1px var(--line)}
+.s2-r>.fa{width:40px;height:40px;border-radius:10px;background:var(--brand-s);color:var(--brand);display:grid;place-items:center;font-size:17px;flex:none}
+.s2-r span{font-size:16.5px;line-height:1.45;color:var(--slate)}
+.s2-r b{display:block;font-size:17px;color:var(--ink)}
+.s2-fim{grid-column:1/-1;font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--ink);margin-top:14px}
+.s2-fim em{font-style:normal;color:var(--er)}
+
+/* ---------- Cena 03: a proposta ---------- */
+.s3-nav{position:relative}
+.s3-nav .app{height:auto;border-radius:12px}
+.s3-nav .a-main{display:none}
+.s3-nav .a-nav li.brilho{background:var(--brand-s);border-radius:8px;padding:6px 10px;margin:-6px -10px}
+.s3-abas{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:14px}
+.s3-abas>div{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:var(--sh-1),0 0 0 1px var(--line)}
+.s3-abas .fa{color:var(--brand-p);font-size:16px}
+.s3-abas b{display:block;font-size:16px;color:var(--a-dark);margin-top:8px}
+.s3-abas small{font-size:13px;color:var(--a-light)}
+.s3-fio{display:flex;align-items:stretch;gap:18px;margin-top:34px}
+.s3-col{width:220px;flex:none;background:var(--brand-3);color:#fff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.s3-col .fa{font-size:24px;color:var(--brand-l)}
+.s3-col b{font-size:18px}.s3-col small{font-size:14px;color:rgba(255,255,255,.75);line-height:1.4}
+.s3-tr{flex:1;display:flex;align-items:center;gap:8px}
+.s3-n{flex:1;background:#fff;border-radius:12px;padding:16px 14px;box-shadow:var(--sh-2),0 0 0 1px var(--line);display:flex;flex-direction:column;gap:3px;transition:box-shadow .3s}
+.s3-n .fa{font-size:20px;color:var(--brand-p)}
+.s3-n b{font-size:17px;color:var(--a-dark);margin-top:6px}
+.s3-n em{font-style:normal;font-size:20px;font-weight:800;color:var(--brand)}
+.s3-n small{font-size:13px;color:var(--a-light)}
+.s3-n.liga{box-shadow:0 0 0 3px var(--amarelo),var(--sh-2)}
+.s3-ar{flex:none;width:22px;height:2px;background:var(--brand-p);position:relative}
+.s3-ar::after{content:'';position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--brand-p);border-right:0}
+.s3-cs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.s3-c{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-top:3px solid var(--brand-p);background:rgba(255,255,255,.7);border-radius:0 0 10px 10px}
+.s3-c>.fa{font-size:20px;color:var(--brand)}
+.s3-c span{font-size:16px;line-height:1.45;color:var(--slate)}
+.s3-c b{display:block;font-size:17px;color:var(--ink)}
+
+/* ---------- Cena 04: pedidos ---------- */
+.s4-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 420px;gap:16px}
+.s4-tw{overflow:hidden}
+.s4-t .tbl td{padding:8px 10px}
+.s4-t td.vz{color:#cbd5e1}
+.s4-side{display:flex;flex-direction:column;gap:16px;min-height:0}
+.s4-cgs{display:flex;flex-direction:column;gap:14px}
+.s4-cg{display:grid;grid-template-columns:1fr;gap:6px}
+.s4-cn{display:flex;align-items:center;gap:9px;font-size:15px}
+.s4-cn b{color:var(--a-dark)}.s4-cn small{margin-left:auto;font-size:13px;color:var(--a-light)}
+.s4-cg em{font-style:normal;font-size:13px;color:var(--a-light)}.s4-cg em b{color:var(--a-dark)}
+.s4-ed .cb p{font-size:14.5px;line-height:1.5;color:var(--a-text)}
+.s4-pm{display:flex;align-items:center;gap:14px;margin:14px 0 6px;background:var(--brand-s);border-radius:10px;padding:12px}
+.s4-pm span{flex:1;font-size:15px;color:var(--a-text)}
+.s4-pm small{display:block;font-size:12.5px;color:var(--a-light)}
+.s4-pm b{font-size:19px;color:var(--brand)}
+.s4-pm .qb{width:40px;height:40px;background:#fff}
+.s4-av:not([hidden]){display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--at-t)!important;background:#fef3c7;border-radius:8px;padding:8px 10px}
+
+/* ---------- Cena 05: o cliente pede ---------- */
+.s5-nota{display:flex;gap:12px;align-items:flex-start;margin-top:34px;padding:16px 18px;background:#fff;border-radius:10px;box-shadow:var(--sh-1),0 0 0 1px var(--line);font-size:15.5px;line-height:1.5;color:var(--slate)}
+.s5-nota>.fa{color:var(--brand);font-size:20px;margin-top:2px}
+.s5-nota b{color:var(--ink)}
+.s5-c{flex:1;display:flex;align-items:center;justify-content:center;gap:0}
+.s5-st{display:flex;align-items:center;gap:10px}
+.s5-st b{min-width:22px;text-align:center;font-size:16px}
+.s5-st .qb{width:30px;height:30px;font-size:11px}
+.s5-env.aperta{transform:scale(.96);background:var(--brand-v)}
+.s5-meio{display:flex;align-items:center;width:400px}
+.s5-ln{flex:1;height:3px;background:var(--brand-p);border-radius:2px;transform-origin:0 50%}
+.s5-tk{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:var(--sh-2),0 0 0 1px var(--line)}
+.s5-tk>.fa{width:36px;height:36px;border-radius:50%;background:var(--brand-p);color:#fff;display:grid;place-items:center;font-size:14px}
+.s5-tk b{display:block;font-size:16px;color:var(--a-dark)}.s5-tk small{font-size:13px;color:var(--a-light);white-space:nowrap}
+
+/* ---------- Cena 06: fechamento ---------- */
+.s6-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 580px;gap:16px}
+.s6-tb td{padding:9px 12px}
+.s6-tb tr.falta.hl td{background:#fef2f2}
+.s6-rg{display:flex;gap:8px}
+.s6-rd{font-size:14px;color:var(--a-light);margin:8px 0 10px}
+.s6-ob{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;color:var(--a-text);background:var(--brand-s);border-radius:8px;padding:10px 12px}
+.s6-ob .fa{color:var(--brand);margin-top:2px}
+
+/* ---------- Cena 07: cargas e separação ---------- */
+.s7-w{width:100%;height:100%;display:flex;gap:30px;align-items:center}
+.s7-a{flex:1;height:100%;min-width:0}
+.s7-bd{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.s7-col{background:#fff;border-radius:12px;box-shadow:var(--sh-1);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.s7-h{display:flex;align-items:center;gap:10px}
+.s7-h b{display:block;font-size:16px;color:var(--a-dark)}.s7-h small{font-size:12.5px;color:var(--a-light)}
+.s7-m small{display:block;font-size:12.5px;color:var(--a-light);margin-top:4px}.s7-m b{color:var(--a-dark)}
+.s7-ls{display:flex;flex-direction:column;gap:6px;min-height:0}
+.s7-lj{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--a-border);background:#fff;cursor:default}
+.s7-lj b{display:block;font-size:13.5px;color:var(--a-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s7-lj span{flex:1;min-width:0}
+.s7-lj small{font-size:12px;color:var(--a-light)}
+.s7-lj em{font-style:normal;font-size:13px;font-weight:700;color:var(--brand-2)}
+.s7-lj.fio{border-color:var(--brand-p);background:var(--brand-s)}
+.s7-lj.novo{box-shadow:0 0 0 3px rgba(234,179,8,.4)}
+.s7-it em{font-style:normal;font-size:13px;font-weight:700;color:var(--a-light)}
+.s7-it.ok{background:var(--brand-s)}
+
+/* ---------- Cena 08: entrega ---------- */
+.s8-c{flex:1;display:flex;align-items:center;gap:56px}
+.s8-rc{text-align:center}.s8-rc small{display:block;font-size:11px;color:var(--a-light)}
+.s8-rc b{font-size:22px;color:var(--a-dark)}
+.s8-r.rec{box-shadow:0 0 0 2px var(--er)}.s8-r.rec .s8-rc b{color:var(--er)}
+.s8-mo small,.s8-as small{display:block;font-size:11.5px;color:var(--a-light)}
+.s8-foto{width:44px;height:44px;border-radius:10px;background:#e5e7eb;display:grid;place-items:center;color:var(--a-light);font-size:18px;flex:none;transition:background .3s}
+.s8-ft.ok .s8-foto{background:var(--brand-p);color:#fff}
+.s8-sig{width:200px;height:40px;display:block}
+.s8-sig path{fill:none;stroke:#1e3a8a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.s8-n{flex:1;display:flex;flex-direction:column;gap:14px;max-width:760px}
+.s8-k{display:flex;gap:18px;align-items:center;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:var(--sh-2),0 0 0 1px var(--line);border-left:5px solid var(--brand-p)}
+.s8-k>.fa{width:48px;height:48px;border-radius:12px;background:var(--brand-s);color:var(--brand);display:grid;place-items:center;font-size:20px;flex:none}
+.s8-k span{display:grid;grid-template-columns:150px 1fr;align-items:baseline;column-gap:16px;flex:1}
+.s8-k small{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.s8-k b{font-size:32px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.s8-k em{grid-column:2;font-style:normal;font-size:15.5px;color:var(--muted)}
+.s8-k3{border-left-color:var(--brand-3)}
+.s8-ob{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.5;color:var(--slate);margin-top:6px}
+.s8-ob .fa{color:var(--brand);margin-top:3px}
+
+/* ---------- Cena 09: faturamento ---------- */
+.s9-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 620px;gap:16px}
+.s9-tb td{padding:9px 10px}
+.s9-tb tr.ok .ck{background:var(--brand-p);border-color:var(--brand-p)}.s9-tb tr.ok .ck .fa{opacity:1}
+.s9-tb tr.fio td{background:var(--brand-s)}
+.s9-ac{display:flex;justify-content:flex-end;margin-top:14px}
+.s9-v{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--a-text);margin:12px 0}
+.s9-v .fa{color:var(--brand-p)}
+.s9-nf{display:flex;gap:14px;align-items:center;border:1px dashed var(--line-2);border-radius:10px;padding:12px 14px}
+.s9-nfi{width:42px;height:42px;border-radius:10px;background:var(--brand-s);color:var(--brand);display:grid;place-items:center;font-size:18px;flex:none}
+.s9-nf>span:nth-child(2){flex:1;font-size:13.5px;line-height:1.45;color:var(--a-light)}
+.s9-nf>span b{display:block;font-size:15px;color:var(--a-dark)}
+
+/* ---------- Cena 10: a receber ---------- */
+.s10-w{width:100%;height:100%;display:flex;gap:30px;align-items:center}
+.s10-a{flex:1;height:100%;min-width:0}
+.s10-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.45fr;grid-template-rows:auto 1fr;gap:14px}
+.s10-k{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.s10-r .hb{--hbl:210px}
+.s10-r .hb-l small{color:var(--a-light);font-weight:500}
+.s10-ch{margin-left:auto;display:flex;gap:6px}
+.s10-ch .chip{height:30px;font-size:13px;padding:0 12px}
+.s10-t .tbl td{padding:8px 8px}
+.s10-t tr.fio td{background:var(--brand-s)}
+.s10-co .fab{color:var(--wa)}
+
+/* ---------- Cena 11: produção e venda ---------- */
+.s11-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.s11-et{display:flex;align-items:center;gap:8px}
+.s11-e{flex:1;background:var(--brand-s);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.s11-e .fa{font-size:20px;color:var(--brand-p)}
+.s11-e b{font-size:17px;color:var(--a-dark);margin-top:6px}
+.s11-e small{font-size:13px;color:var(--a-light)}
+.s11-e em{font-style:normal;font-size:15px;font-weight:700;color:var(--brand)}
+.s11-ar{flex:none;width:20px;height:2px;background:var(--brand-p)}
+.s11-l h5{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--a-dark);margin:20px 0 10px}
+.s11-l h5 .fa{color:var(--brand-p)}
+.s11-ds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s11-d{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--a-border);border-radius:9px;padding:10px 12px;font-size:14.5px}
+.s11-d span{display:flex;gap:8px;align-items:center;color:var(--a-text)}
+.s11-d .fa{color:var(--muted-2)}
+.s11-d b{color:var(--a-dark)}
+.s11-d.fio{border-color:var(--brand-p);background:var(--brand-s)}
+.s11-d.sb{border-style:dashed}
+.s11-sg{display:flex;gap:18px;align-items:center;margin-top:10px}
+.s11-sg>span:first-child{flex:none;background:var(--brand-3);color:#fff;border-radius:12px;padding:12px 18px}
+.s11-sg small{display:block;font-size:12.5px;color:var(--brand-l)}
+.s11-sg b{display:block;font-size:30px;font-weight:900}
+.s11-sg em{font-style:normal;font-size:13px;color:rgba(255,255,255,.75)}
+.s11-cm{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--a-text)}
+.s11-cm .fa{color:var(--brand-p);margin-top:2px}
+.s11-ob{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--at-t);background:#fef3c7;border-radius:8px;padding:8px 12px}
+
+/* ---------- Cena 12: gestão ---------- */
+.s12-g{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;gap:14px}
+.s12-k{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.s12-ch{margin-left:auto;display:flex;gap:6px}
+.s12-ch .chip{height:30px;font-size:13px;padding:0 12px}
+.s12-r .hb{--hbl:200px;margin-top:6px}
+.s12-ob{margin-top:18px;font-size:14.5px;line-height:1.45;color:var(--a-text);background:var(--brand-s);border-radius:8px;padding:10px 12px}
+
+/* ---------- Cena 13: a jornada ---------- */
+.s13-c{position:relative;flex:1;min-height:0}
+.s13-ln{position:absolute;left:40px;right:40px;top:330px;height:4px;border-radius:2px;background:var(--line-2)}
+.s13-ln i{display:block;height:100%;border-radius:2px;background:var(--brand-p)}
+.s13-tr{position:absolute;left:0;right:0;top:0;height:660px;display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.s13-n{position:relative}
+.s13-n::before{content:'';position:absolute;left:50%;width:2px;margin-left:-1px;background:var(--line-2)}
+.s13-n.a::before{top:260px;height:70px}.s13-n.b::before{top:332px;height:70px}
+.s13-p{position:absolute;left:50%;top:332px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#fff;border:3px solid var(--brand-p);display:grid;place-items:center;color:var(--brand);font-size:20px;box-shadow:var(--sh-2)}
+.s13-cd{position:absolute;left:0;right:0;background:#fff;border-radius:12px;padding:14px;box-shadow:var(--sh-2),0 0 0 1px var(--line)}
+.s13-n.a .s13-cd{top:100px;height:160px}.s13-n.b .s13-cd{top:402px;height:160px}
+.s13-cd small{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-v)}
+.s13-cd b{display:block;font-size:18px;color:var(--ink);margin-top:8px;line-height:1.2}
+.s13-cd em{display:block;font-style:normal;font-size:14.5px;line-height:1.4;color:var(--muted);margin-top:6px}
+.s13-rs{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center}
+.s13-rs span{display:flex;gap:12px;align-items:center;background:var(--brand-3);color:rgba(255,255,255,.85);border-radius:12px;padding:16px 26px;font-size:21px}
+.s13-rs .fa{color:var(--brand-l);font-size:22px}.s13-rs b{color:#fff}
+
+/* ---------- Cena 14: encerramento ---------- */
+.s14-w{position:absolute;inset:0}
+.s14-l{position:absolute;left:110px;top:130px;width:880px;z-index:2}
+.s14-mk .marca{--mk:46px}
+.s14-l .kicker{margin-top:44px}
+.s14-h{font-size:70px;line-height:1.05;font-weight:900;letter-spacing:-.03em;margin-top:20px;color:#fff;text-wrap:balance}
+.s14-ps{display:flex;flex-direction:column;gap:14px;margin-top:44px;max-width:760px}
+.s14-p{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(167,243,208,.22);border-radius:12px;padding:16px 20px}
+.s14-p>b{width:40px;height:40px;border-radius:50%;background:var(--brand-l);color:var(--brand-3);display:grid;place-items:center;font-size:19px;font-weight:900;flex:none}
+.s14-p span{font-size:17px;line-height:1.45;color:rgba(255,255,255,.75)}
+.s14-p strong{display:block;font-size:20px;color:#fff}
+.s14-tsa{display:flex;align-items:center;gap:16px;font-size:15px;color:rgba(255,255,255,.7);margin-top:44px}
+.s14-tsa img{height:30px;width:auto}
+.s14-r{position:absolute;right:60px;top:260px;width:860px}
+.s3-abas{margin-top:22px;gap:12px}
+.s3-abas>div{padding:18px 16px}
+.s3-abas .fa{font-size:20px}.s3-abas b{font-size:18px;margin-top:10px}.s3-abas small{font-size:14px}
+.s3-fio{margin-top:56px}
+.s3-col{width:250px;padding:24px 22px}
+.s3-n{padding:24px 18px}
+.s3-n .fa{font-size:24px}.s3-n b{font-size:19px}.s3-n em{font-size:26px}.s3-n small{font-size:14.5px}
+.s3-cs{margin-top:56px}
+.s3-c{padding:22px 22px}
+.s3-c span{font-size:17.5px}.s3-c b{font-size:19px}
+.s10-r .hb{--hbl:230px}
+.s10-r .hb-r{grid-template-columns:var(--hbl) 1fr 104px;font-size:14px}
+.arte.escura .ar-placa{fill:var(--brand)}
